@@ -316,6 +316,18 @@ section{background:linear-gradient(#14293f,#05101e);box-shadow:inset 0 0 44px #0
 #realm #rFoot:empty{display:none}
 @media(max-width:540px){#realm #burstMove{bottom:104px}#movePad{bottom:100px}#realm #rTip{font-size:10px}}
 #realm #movePad{pointer-events:auto;touch-action:none}
+#realm #team{color:#9af6d4}
+#realm #coop{position:absolute;inset:0;z-index:40;background:radial-gradient(circle at 60% 45%,#18445b,#081527);display:flex;align-items:center;justify-content:center;gap:3vmin;text-align:center}
+#teamPanel{line-height:2;font-size:clamp(12px,1.85vw,16px);color:#ffe7b5}
+#teamPanel h3{margin:5px auto}
+#teamPeers{color:#93f7da}
+#teamSend{width:100%;margin-top:8px}
+#partyBoard{display:grid;grid-template-columns:repeat(6,1fr);width:min(57vw,102dvh,540px);aspect-ratio:6/5;background:#091523;border:2px solid #d8ae66;touch-action:none}
+#partyBoard i{display:grid;place-items:center;border-radius:48%;margin:5%;box-shadow:inset 1px 3px 6px #ffffff70,inset -3px -6px 10px #06152388}
+#partyBoard svg{width:68%;height:68%;color:white;pointer-events:none}
+#partyBoard .held{outline:3px solid #ffedaf;transform:scale(1.1);box-shadow:0 0 17px #ffd262}
+@media(max-aspect-ratio:1/1){#realm #coop{flex-direction:column}#partyBoard{width:min(95vw,65dvh)}#teamPanel{font-size:14px;line-height:1.65}#realm #rTop button{font-size:11px;padding:4px}#realm #rInfo{font-size:10px}}
+#realm,#realm #coop{height:auto;max-height:none;width:auto;max-width:none;margin:0;padding:0}#realm #coop{inset:0}#realm #partyBoard{grid-template-rows:repeat(5,1fr);grid-template-columns:repeat(6,minmax(0,1fr))}#partyBoard i{min-width:0;min-height:0}
 </style><div id="dream" hidden></div><div id="home">
  <div class="art"></div>
  <div class="menu">
@@ -343,7 +355,7 @@ const $=id=>document.getElementById(id),board=$('board'),names=['近戰','遠程
 const dev=false;
 let a,life,foe,stage,steps,combo,sum,bonus,convert,busy,drag,lost,cards;
 const cells=Array.from({length:30},()=>board.appendChild(document.createElement('i')));
-function scan(){
+function scan(){return scanParty(a)}function scanParty(a){
  let s=new Set(),groups=[];
  a.forEach((v,i)=>{for(let d of [1,6])if((d===6?i<18:i%6<4)&&a[i+d]===v&&a[i+2*d]===v)s.add(i).add(i+d).add(i+2*d)});
  while(s.size){
@@ -1454,7 +1466,7 @@ function village(){
 function buttons(items){const row=$('rFoot');row.replaceChildren();for(const [label,fn] of items){let b=document.createElement('button');b.textContent=label;b.onclick=fn;row.append(b)}}
 function say(t){notice=t;until=performance.now()+2600;tone(490,810,.04,.15)}
 const bag=()=> '礦石 '+W.ore+'　魚 '+W.fish+'　香草 '+W.leaf+'　麥 '+W.grain+'<br>碎片 '+W.shard+'　便當 '+W.food+'　◈ '+meta.gold
-function drawPins(){
+function drawPins(){if(playing())return;
  folk.replaceChildren();people=[]
  function pin(x,y,cls,label,fn){const b=document.createElement('button');b.className=cls;b.innerHTML=label;b.onclick=()=>go(x,y,fn);folk.append(b);people.push({x,y,b});return b}
  nodes.forEach(([n,x,y],i)=>pin(x,y,'pin',n,()=>place(i)))
@@ -1471,15 +1483,15 @@ function advance(){if(++W.part===4){W.day++;W.part=0;W.talk={}}if(W.crop>0&&W.cr
 function go(x,y,fn){goal={x:clamp(x,48,1152),y:clamp(y,80,734)};act=fn}
 function town(){
  cancelAnimationFrame(frame);unlock();sheet.close();$('home').hidden=true;root.hidden=false;fight=null;goal=act=null
- resize();clearInput();cool=0;if(!base)village();drawPins();$('clockTown').hidden=false;$('rExit').textContent='主畫面';$('arenaBadge').textContent=''
+ resize();clearInput();cool=0;team.hidden=false;if(!base)village();drawPins();$('clockTown').hidden=false;$('rExit').textContent='主畫面';$('arenaBadge').textContent=''
  buttons([['地圖',mapMenu],['背包',inventory],['生存戰',survival],['遠征',expedition],['高塔',tower]])
- prev=performance.now();frame=requestAnimationFrame(loop)
+ teamHUD();prev=performance.now();frame=requestAnimationFrame(loop)
 }
-function leave(){cancelAnimationFrame(frame);sheet.close();root.hidden=true;fight=null;keys.clear();home()}
-function tower(){panel('回到高塔','小鎮與爬塔共用金幣、強化與精靈。'+(saved?'目前在第 '+saved.stage+' 層。':''),[[saved?'繼續攀登':'開始攀登',()=>{leave();play(saved?'resume':'new')}],['留在小鎮',()=>sheet.close()]])}
+function leave(){if(party){disconnect();return leave()}cancelAnimationFrame(frame);sheet.close();root.hidden=true;fight=null;keys.clear();home()}
+function tower(){if(party)return roomMenu();panel('回到高塔','小鎮與爬塔共用金幣、強化與精靈。'+(saved?'目前在第 '+saved.stage+' 層。':''),[[saved?'繼續攀登':'開始攀登',()=>{leave();play(saved?'resume':'new')}],['留在小鎮',()=>sheet.close()]])}
 $('townGo').onclick=town
 $('clockTown').onclick=()=>{advance();say(period[W.part]+' · '+weather())}
-$('rExit').onclick=()=>fight?pause():leave()
+$('rExit').onclick=()=>party?roomMenu():fight?pause():leave()
 function mapMenu(){
  panel('城鎮導覽','點選地點自動前往。點角色可交談，休息可推進時段。<div class="mapgrid" style="grid-template-columns:repeat(3,1fr)">'+nodes.map(([n],i)=>'<button data-go="'+i+'">'+n+'</button>').join('')+'</div>',[['尋找夥伴',()=>panel('今日行蹤','公主獲救前只會以夢中投影現身。',names.map((n,i)=>[n+'　♡ '+W.friend[i],()=>{sheet.close();people[12+i].b.click()}]))]])
  document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{sheet.close();people[+b.dataset.go].b.click()})
@@ -1520,7 +1532,7 @@ function evolve(){
  let i=meta.pet,l=W.evo[i],cost=(l+1)*2
  panel('精靈庭院',bag()+'<p>'+(i<0?'請先選擇同行精靈。':'<div class="portraitRow">'+tile(i,true)+'</div>'+pets[i]+'　進化 '+l+' / 3　增傷 '+boost[i]+'%')+'</p>',[...(i>=0&&l<3?[[cost+' 碎片 ＋ '+cost+' 礦石　進化',()=>{if(W.shard<cost||W.ore<cost)return sayClose('物資不足，試試公會與礦洞');W.ore-=cost;W.shard-=cost;W.evo[i]++;boost[i]+=3;persist();tone(420,1300,.08,.55);evolve()}]]:[]),['管理同行精靈',()=>petsUI()]])
 }
-function place(i){
+function place(i){if(party&&[0,10,11].includes(i))return roomMenu();
  if(i===0)return tower()
  if(i===1)return guild()
  if(i===2)return panel('咖啡屋 · 安娜的食譜',bag()+'<p>一份便當能讓生存戰初始生命 +40，或讓遠征多走 4 步。</p>',[['香草烤魚　魚 1 ＋ 香草 1',()=>cook('fish')],['香草麵包　小麥 1 ＋ 香草 1',()=>cook('grain')]])
@@ -1540,7 +1552,7 @@ function gather(i){
  function val(){return .5-.49*Math.cos((performance.now()-t)/speed*Math.PI)}
  const needle=$('needle');function tick(){if(sheet.open&&needle.isConnected){needle.style.marginLeft=val()*100+'%';requestAnimationFrame(tick)}}tick()
 }
-function expedition(){
+function expedition(){if(party)return roomMenu();
  const e=W.trip
  if(!e)return panel('遠征 · 霧中遺址','從西南方前進至東北出口。走一步消耗 1 體力，陷阱額外消耗 2，營火補充 4。抵達出口保留全部物資，提早返回保留一半，體力耗盡則失去本次收穫。途中自動存檔。',[['出發　'+(W.food?'使用便當 · 18 步':'14 步'),()=>{
  W.trip={at:20,left:W.food?18:14,tiles:Array.from({length:25},()=>[1,1,2,2,3,4,5,6][Math.floor(rand()*8)]),ore:0,shard:0,gold:0,leaf:0}
@@ -1573,10 +1585,10 @@ function endTrip(rate){
  W.trip=null;advance();panel(rate===1?'穿越迷霧':rate?'提前返航':'體力耗盡',log.join('　')||'空手回到鎮上。',[['返回小鎮',()=>sheet.close()]])
 }
 const skill=['劍環 · 週期斬擊周圍敵人','連弩 · 增加箭矢與射速','星火 · 爆裂魔法','春雨 · 每五秒回復生命','疾風 · 提升移速','磐石 · 生命上限 +35 並回復 35']
-function survival(){panel('生存戰 · 星墜原野','左手拖曳或 WASD 移動。按 Shift 或衝刺鍵短暫無敵。自動射擊最近的敵人，按住滑鼠左鍵或拖曳右半邊可自行瞄準。避開紅色彈幕，擊殺升級，五分鐘後擊倒守門者。切換分頁會暫停，重新整理將結束挑戰。<p>最佳 '+W.best+' 秒　勝利 '+W.wins+' 次</p>',[['進入原野'+(W.food?'　便當 +40 HP':''),beginField],['返回',()=>sheet.close()]])}
+function survival(){if(party)return roomMenu();panel('生存戰 · 星墜原野','左手拖曳或 WASD 移動。按 Shift 或衝刺鍵短暫無敵。自動射擊最近的敵人，按住滑鼠左鍵或拖曳右半邊可自行瞄準。避開紅色彈幕，擊殺升級，五分鐘後擊倒守門者。切換分頁會暫停，重新整理將結束挑戰。<p>最佳 '+W.best+' 秒　勝利 '+W.wins+' 次</p>',[['進入原野'+(W.food?'　便當 +40 HP':''),beginField],['返回',()=>sheet.close()]])}
 function beginField(){clearInput();cool=0;
  let hp=W.food?160:120;if(W.food)W.food--
- sheet.close();goal=act=null;folk.replaceChildren();$('clockTown').hidden=true;$('rExit').textContent='暫停';buttons([])
+ sheet.close();goal=act=null;team.hidden=true;folk.replaceChildren();$('clockTown').hidden=true;$('rExit').textContent='暫停';buttons([])
  fight={x:0,y:0,hp,max:hp,l:1,xp:0,kills:0,time:0,spawn:.4,fire:0,sword:0,magic:0,heal:5,inv:0,levels:[0,1,0,0,0,0],en:[],shots:[],fx:[],boss:false}
  persist();say(touch?'左移動 · 右瞄準 · 放開自動射擊':'WASD 移動 · Shift 衝刺')
 }
@@ -1676,6 +1688,8 @@ function loop(t){
  if(sheet.open||document.hidden)return
  const tip=t<until?notice:fight?(touch?'左移動 · 右瞄準 · 放開自動射擊':'WASD 移動 · 按住左鍵瞄準'):(touch?'推搖桿移動 · 點角色交談':'WASD 或點地面移動 · 點角色交談')
  if($('rTip').textContent!==tip)$('rTip').textContent=tip
+ if(party?.mode==='orb')return boardFrame()
+ if(party?.mode==='guard')return guardFrame(t,dt)
  if(fight)return field(dt,fight,t)
  let [vx,vy]=motion(dt),step=dt*240
  if(vx||vy){goal=act=null;player.x+=vx*step;player.y+=vy*step}
@@ -1705,15 +1719,16 @@ function loop(t){
  }
  const px=player.x*z+ox,py=player.y*z+oy
  actor(px,py,z,t)
+ if(party)teamDraw(t,dt)
  for(let j=0;j<4;j++)box(c,px-7+j*2,py-Math.max(39,z*32)+j*2,14-4*j,2,'#ffe279')
  drawStick()
 }
 window.addEventListener('resize',()=>{if(!root.hidden)resize()})
 const key=e=>({ArrowUp:'w',ArrowDown:'s',ArrowRight:'d',ArrowLeft:'a'})[e.key]||e.key.toLowerCase()
 window.addEventListener('keydown',e=>{
- if(root.hidden||sheet.open)return
+ if(root.hidden||sheet.open||party?.mode==='orb')return
  if(e.key==='Shift'){if(!e.repeat)rush();return}
- if(e.key==='Escape'){if(fight)pause();else leave();return}
+ if(e.key==='Escape'){if(party)roomMenu();else if(fight)pause();else leave();return}
  if(['w','a','s','d'].includes(key(e))){e.preventDefault();keys.add(key(e))}
 },true)
 window.addEventListener('keyup',e=>keys.delete(key(e)))
@@ -1743,7 +1758,7 @@ function rush(){
  let [x,y]=vector()
  if(!x&&!y)[x,y]=goal?[goal.x-player.x,goal.y-player.y]:faceDir
  let d=Math.hypot(x,y)||1
- dashDir=[x/d,y/d];dashLeft=.16;cool=1.7;goal=act=null
+ if(party)netDash=true;dashDir=[x/d,y/d];dashLeft=.16;cool=1.7;goal=act=null
  if(fight)fight.inv=Math.max(fight.inv,.22)
  tone(530,84,.06,.18,0,'triangle')
 }
@@ -1811,6 +1826,258 @@ pad.onpointerdown=e=>{
 }
 window.addEventListener('blur',clearInput)
 sheet.addEventListener('close',clearInput)
+let orbGrid=[],remain,co,atk,hold,orbRound,locked
+function openBoard(){
+ coop.hidden=false
+ coop.innerHTML='<div id="teamPanel"><button id="teamBack">隊伍選單</button><h3>守塔者 · 同步轉珠</h3><div id="teamHp"></div><div id="teamPeers"></div><div id="teamTotal"></div><button id="teamSend" class="gold">準備攻擊</button></div><div id="partyBoard"></div>'
+ $('teamBack').onclick=roomMenu
+ $('teamSend').onclick=commitBoard
+ const b=$('partyBoard')
+ function pos(e){
+ const r=b.getBoundingClientRect()
+ return {x:clamp(6*(e.clientX-r.x)/r.width,0,5.999),y:clamp(5*(e.clientY-r.y)/r.height,0,4.999)}
+ }
+ b.onpointerdown=e=>{
+ if(hold||locked||!e.isPrimary)return
+ const {x,y}=pos(e)
+ hold={x,y,id:e.pointerId,i:Math.floor(y)*6+Math.floor(x),grid:orbGrid.slice(),left:remain}
+ b.setPointerCapture(e.pointerId);paintOrbs()
+ }
+ b.onpointermove=e=>{
+ if(!hold||hold.id!==e.pointerId)return
+ const {x,y}=pos(e),dx=x-hold.x,dy=y-hold.y,n=Math.ceil(Math.hypot(dx,dy)*8)
+ for(let j=1;j<=n;j++){
+ let a=hold.x+dx*j/n,d=hold.y+dy*j/n,i=Math.floor(d)*6+Math.floor(a)
+ if(i===hold.i||Math.hypot(a%1-.5,d%1-.5)>.42)continue
+ let k=hold.i
+ while(k!==i&&remain){
+ let next=k+Math.sign(i%6-k%6)+6*Math.sign(Math.floor(i/6)-Math.floor(k/6))
+ ;[orbGrid[k],orbGrid[next]]=[orbGrid[next],orbGrid[k]]
+ k=next;remain--;swapTick()
+ }
+ hold.i=k;paintOrbs()
+ if(!remain){drop();return}
+ }
+ hold.x=x;hold.y=y
+ }
+ b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{if(hold?.id===e.pointerId)drop()}
+}
+function orbTurn(){
+ hold=null;locked=false;remain=30;co=atk=0;orbRound=party.round
+ do{orbGrid=Array.from({length:30},()=>Math.floor(rand()*4))}while(scanParty(orbGrid).length)
+ paintOrbs()
+}
+function paintOrbs(){
+ $('partyBoard').innerHTML=orbGrid.map((v,i)=>'<i class="'+(hold?.i===i?'held':'')+'" style="background-color:'+colors[v]+'">'+symbols[v]+'</i>').join('')
+}
+function drop(){
+ const old=hold;hold=null
+ let groups=scanParty(orbGrid),n=0
+ if(!groups.length){remain=old.left;orbGrid=old.grid}
+ while(groups.length&&n<99){
+ for(const g of groups){
+ atk+=(orbGrid[g[0]]===3?9:16)*(1+.5*(g.length-3));co++;n++
+ g.forEach(i=>orbGrid[i]=-1)
+ }
+ for(let j=0;j<6;j++){
+ let k=j+24
+ for(let i=j+24;i>=0;i-=6)if(orbGrid[i]>=0){orbGrid[k]=orbGrid[i];k-=6}
+ for(;k>=0;k-=6)orbGrid[k]=Math.floor(rand()*4)
+ }
+ groups=scanParty(orbGrid)
+ }
+ if(n)chime(n)
+ paintOrbs()
+ if(!remain)commitBoard()
+}
+function commitBoard(){
+ if(locked||hold||!co||!party||party.mode!=='orb')return
+ locked=true;queue('attack',{round:orbRound,combo:Math.min(99,co),damage:damageOut()})
+}
+function damageOut(){return Math.min(1600,Math.round(atk*(1+.15*Math.max(0,co-1))))}
+function boardFrame(){
+ const seconds=Math.max(0,Math.ceil((party.until-party.now-Date.now()+sentAt)/1000))
+ if(seconds<=2&&co&&!hold&&!locked)commitBoard()
+ $('teamHp').textContent='♥ '+party.hp+' / '+party.max+'　回合 '+party.round+'/5 · '+seconds+' 秒'
+ $('teamPeers').textContent=party.players.map(p=>'P'+p.id+(p.voted?' ✓ '+p.combo+'C':' …')).join('　')
+ $('teamTotal').textContent=remain+' 步　'+co+' Combo　上輪合擊 '+(party.last||0)
+ $('teamSend').textContent=locked?'等待隊伍結算':co?'送出傷害 '+damageOut():'三顆連線 · 心珠轉傷害'
+ $('teamSend').disabled=locked||!co||!!hold
+}
+// Private rooms use temporary per-tab membership. Never send photos or saves.
+const endpoint='https://orb-cube-practice.fragrantdingo18.chatgpt.site/party'
+const portal=location.hostname==='manhar-studio.github.io'?endpoint:location.hostname.startsWith('astral-spire-studio.')?endpoint:'/party'
+const invited=new URLSearchParams(location.hash.slice(1)).get('room')
+const signals=['你好！','集合！','出發吧！','救救我！','漂亮！','再來一場']
+let party=null,localKey='',job=0,serial=0,waitOp=null,inFlight=false,remote=new Map(),errors=0,sentAt=0,lastActive=0,netDash=false
+const team=document.createElement('button');team.id='team';team.textContent='連線';$('rTop').insertBefore(team,$('clockTown'))
+const coop=document.createElement('section');coop.id='coop';coop.hidden=true;root.append(coop)
+const owner=()=>party?.players[0].id===party?.me
+const self=()=>party?.players.find(q=>q.id===party.me)
+const playing=()=>party&&party.mode!=='town'
+const roomLink=()=> (location.hostname.startsWith('orb-cube-practice.')?location.origin+'/':'https://manhar-studio.github.io/Manhar/')+'#room='+party.code
+const reconnect=()=>{if(party&&!inFlight){clearTimeout(job);job=setTimeout(sync,15)}}
+const meColors=['','#ffe397','#86faff','#ff9bbe','#bdff98']
+const statusName=p=>'P'+p.id+' '+(names[p.skin]||'旅人')
+function roster(){
+ if(!$('roster')||!party)return
+ $('roster').innerHTML=party.players.map((p,i)=>'<div class="pair"><b style="color:'+meColors[p.id]+'">'+statusName(p)+(p.id===party.me?' · 我':'')+'</b><span>'+(!i?'房主':p.ready?'✓ 已準備':'準備中')+'</span></div>').join('')
+ const lock=$('partyLock')
+ if(lock)lock.textContent=party.lock?'解除鎖定':'鎖住房間'
+ const ready=$('partyReady')
+ if(ready)ready.textContent=self()?.ready?'取消準備':'準備出發'
+ for(const b of document.querySelectorAll('[data-start]'))b.disabled=party.players.length<2||!party.players.slice(1).every(p=>p.ready)
+}
+function roomMenu(){
+ if(!party){
+ panel('好友連線','<p>私人小鎮 · 2～4 人合作。只和朋友分享房號。隊友會看到你的像素角色、位置與動作，照片、姓名和存檔不會上傳。</p><input id="inviteCode" placeholder="六位數房號" inputmode="numeric" maxlength="6" autocomplete="off" style="width:100%;font-size:20px;text-align:center;letter-spacing:5px;padding:10px;color:white;background:#102536;border:1px solid #a39369"><p id="partyError"></p>',[['建立私人房',()=>connect('create')],['加入房間',()=>connect('join',$('inviteCode').value.trim())]])
+ if(/^\d{6}$/.test(invited))$('inviteCode').value=invited
+ return
+ }
+ if(playing())return panel('房號 '+party.code,'連線挑戰會持續進行。',[['回到戰鬥',()=>sheet.close()],...(owner()?[['全隊返回小鎮',()=>{queue('stop');sheet.close()}]]:[]),['退出房間',()=>disconnect()]])
+ const options=[['回到小鎮',()=>sheet.close()],['複製邀請連結',async()=>{const url=roomLink();try{await navigator.clipboard.writeText(url);$('copyMsg').textContent='已複製，貼給好友即可'}catch{if($('copyMsg'))$('copyMsg').innerHTML='<input readonly style="width:100%;user-select:text" value="'+url+'">'}}]]
+ if(owner())options.push(['合作守城',()=>queue('guard')],['同步轉珠',()=>queue('orb')],['鎖定',()=>queue('lock')])
+ else options.push(['準備',()=>queue('ready',{ready:!self().ready})])
+ options.push(['離開房間',()=>disconnect()])
+ panel('好友房　'+party.code,'<div id="roster"></div><p id="copyMsg"></p><small>先回小鎮自由走動，點房號再開啟選單。全員準備後由房主選擇合作守城或同步轉珠。單人存檔獨立保留。</small>',options)
+ const bs=$('content').querySelectorAll('button')
+ if(owner()){bs[2].dataset.start='1';bs[3].dataset.start='1';bs[4].id='partyLock'}else bs[2].id='partyReady'
+ roster()
+}
+team.onclick=roomMenu
+function queue(op,data={}){
+ if(!party)return
+ waitOp={op,...data};reconnect()
+}
+function packet(op,extra={}){
+ return JSON.stringify({op,key:localKey,skin:Number.isInteger(profile.skin)?profile.skin:11,x:Math.round(player.x),y:Math.round(player.y),code:party?.code,match:party?.match,mode:party?.mode,...extra})
+}
+async function request(data){
+ const res=await fetch(portal,{method:'POST',body:data,credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(8000)})
+ const o=await res.json()
+ if(!res.ok)throw Object.assign(new Error(o.error||'無法連線'),{status:res.status})
+ if(!o.players?.length||!o.players.some(q=>q.id===o.me))throw Error()
+ return o
+}
+async function connect(op,code){
+ if(op==='join'&&!/^\d{6}$/.test(code)){$('partyError').textContent='請輸入六位數房號';return}
+ const token=++serial
+ localKey=Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('')
+ panel('好友連線','正在開啟小鎮…',[['取消',()=>{serial++;sheet.close()}]],true)
+ try{
+ const p=await request(packet(op,{code}))
+ if(token!==serial)return
+ errors=0;lastActive=sentAt=Date.now();accept(p);teamHUD();roomMenu();job=setTimeout(sync,350)
+ }catch(e){if(token===serial){roomMenu();$('partyError').textContent=e.status?e.message:'連線失敗，請檢查網路後重試。';if(!e.status&&portal===endpoint){let link=document.createElement('a');link.textContent='直接開啟連線站';link.style.color='#ffdb92';link.href=endpoint.replace('/party','/')+(code?'#room='+code:'');$('partyError').append(link)}}}
+}
+function disconnect(note='已回到單人小鎮'){
+ if(party)fetch(portal,{method:'POST',body:packet('leave'),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{})
+ ++serial;clearTimeout(job);party=null;waitOp=null;remote.clear();inFlight=false;netDash=false
+ sheet.close();team.textContent='連線';coop.hidden=true;coop.replaceChildren();town();say(note)
+}
+function accept(next){
+ const old=party,was=old?.mode
+ party=next;sentAt=Date.now()
+ const changed=was!==next.mode||old?.match!==next.match
+ $('rExit').textContent='選單';team.textContent='房 '+next.code+' · '+next.players.length
+ if(changed)remote.clear()
+ for(const q of [...next.players,...next.enemies]){
+ const id=q.kind==null?'p'+q.id:'e'+q.id
+ if(!remote.has(id))remote.set(id,{x:q.x,y:q.y})
+ }
+ if(changed&&next.mode==='town'&&old){
+ sheet.close();coop.hidden=true;coop.replaceChildren();town();say(next.note||'返回小鎮')
+ }else if(changed&&next.mode!=='town'){
+ sheet.close();clearInput();goal=act=null;cool=0;netDash=false
+ player.x=self().x;player.y=self().y
+ team.hidden=true;folk.replaceChildren();$('clockTown').hidden=true;$('rExit').textContent='選單';$('rTip').textContent=''
+ buttons([['隊伍訊號',emotes]])
+ team.hidden=false;if(next.mode==='orb')openBoard()
+ }
+ if(next.mode==='orb'&&old?.round!==next.round)orbTurn()
+ if(next.mode==='town'){
+ if($('roster')&&sheet.open&&old&&old.players[0].id!==next.players[0].id)roomMenu()
+ else roster()
+ if(old&&old.players.length!==next.players.length)say(old.players.length<next.players.length?'隊友加入了！':'隊友離開了')
+ }
+}
+async function sync(){
+ if(!party||inFlight)return
+ const token=serial
+ if(Date.now()-lastActive>600000)return disconnect('閒置十分鐘，已離開連線')
+ inFlight=true
+ const op=waitOp||{op:'sync'}
+ waitOp=null
+ const msg=packet(op.op,{...op,dash:netDash})
+ netDash=false
+ try{
+ const p=await request(msg)
+ if(token!==serial)return
+ errors=0;accept(p)
+ }catch(e){
+ if(token!==serial)return
+ if([400,404,410].includes(e.status)||++errors>=5)return disconnect(e.status===410?'房間已結束':'連線中斷，請重新加入')
+ if(!waitOp&&['attack','ready'].includes(op.op))waitOp=op
+ team.textContent='重連中…'
+ }finally{
+ if(token===serial&&party){
+ inFlight=false
+ job=setTimeout(sync,errors?1200:waitOp?10:document.hidden?8500:party.mode==='guard'?185:party.mode==='orb'?760:party.players.length===1?2300:moving?300:900)
+ }
+ }
+}
+function emotes(){panel('隊伍訊號','',signals.map((label,emote)=>[label,()=>{sheet.close();queue('signal',{emote})}]))}
+function teamHUD(){
+ if(party&&party.mode==='town')buttons([['地圖',mapMenu],['背包',inventory],['訊號',emotes],['隊伍',roomMenu]])
+}
+function teamDraw(t,dt){
+ const guard=party.mode==='guard',now=party.now+Date.now()-sentAt
+ function label(x,y,msg,col){
+ c.font='bold 13px system-ui';c.textAlign='center'
+ const width=c.measureText(msg).width+10
+ box(c,x-width/2,y-14,width,20,'#0d152ceb');c.fillStyle=col;c.fillText(msg,x,y)
+ }
+ function point(q,id){
+ let r=remote.get(id),k=Math.min(1,dt*(guard?10:6))
+ if(!r)return {x:q.x*z+ox,y:q.y*z+oy}
+ r.x+=(q.x-r.x)*k;r.y+=(q.y-r.y)*k
+ return {x:r.x*z+ox,y:r.y*z+oy}
+ }
+ const targets={}
+ for(const e of party.enemies){
+ const p=point(e,'e'+e.id);targets[e.id]=p
+ monster({...e,...p,r:e.kind===3?31:15},t)
+ box(c,p.x-14,p.y-24,28,3,ink);box(c,p.x-14,p.y-24,28*e.hp/e.max,3,'#ff836e')
+ }
+ for(const p of party.players){
+ const mine=p.id===party.me,col=meColors[p.id]
+ let {x,y}=mine?{x:player.x*z+ox,y:player.y*z+oy}:point(p,'p'+p.id);if(!mine&&dist(player,p)<30)x+=(p.id-party.me)*42
+ if(!mine){
+ let r=remote.get('p'+p.id)
+ sprite(c,x,y,p.skin,Math.max(2,Math.round(z*2.6)),t,dist(r,p)>4,r.x>p.x)
+ }
+ if(x<18||x>w-18||y<55||y>h-60){label(clamp(x,28,w-28),clamp(y,78,h-64),'P'+p.id,col);continue}
+ const target=targets[p.target]
+ if(guard&&target&&p.shot>now+80)line(c,[[x,y],[target.x,target.y]],col,3)
+ if(guard){box(c,x-20,y+25,40,5,ink);box(c,x-20,y+25,40*p.hp/100,5,col)}
+ const txt=p.emojiTime>now-3600?signals[p.emote]:guard&&!p.hp?'靠近救援':mine?'我':'P'+p.id
+ label(x,y-38,txt,col)
+ }
+}
+function guardFrame(t,dt){
+ const p=self(),[x,y]=motion(dt)
+ if(p.hp){player.x=clamp(player.x+x*dt*165,210,990);player.y=clamp(player.y+y*dt*165,112,705)}
+ ox=Math.round(w/2-player.x*z);oy=Math.round(h/2-player.y*z)
+ c.fillStyle='#122f38';c.fillRect(0,0,w,h);c.drawImage(base,ox,oy,1200*z,810*z)
+ c.fillStyle='#08102a88';c.fillRect(0,0,w,h)
+ c.strokeStyle='#ffbf74';c.lineWidth=3;c.strokeRect(ox+210*z,oy+112*z,780*z,593*z)
+ actor(w/2,h/2,z,t);teamDraw(t,dt);drawStick()
+ $('rInfo').textContent='第 '+party.wave+' 波 / 3　♥ '+p.hp
+ $('rTip').textContent=p.hp?'自動射擊 · 靠近倒下的隊友救援':'等待隊友靠近救援'
+}
+for(const k of ['pointerdown','keydown'])window.addEventListener(k,()=>{lastActive=Date.now()},{passive:true})
+if(/^\d{6}$/.test(invited)){town();roomMenu()}
+
 })()
 
 </script></html>
