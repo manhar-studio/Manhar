@@ -15,7 +15,7 @@ button,#tools button{border:1px solid #51617a;background:#142637;padding:6px 10p
 #level{letter-spacing:1px;color:var(--gold)}
 .layout{display:grid;align-items:stretch}
 section{display:block;position:relative;margin:0;padding:0;overflow:hidden;border-radius:10px;border:1px solid #907952}
-#scene{position:absolute;inset:0;background:var(--tower) left center/152% 100%;filter:hue-rotate(var(--tint,0deg))}
+#scene{position:absolute;inset:0;background:var(--tower) left center/152% 100%;background-color:var(--sky24,#102535);background-blend-mode:screen}
 #scene:after{content:"";position:absolute;inset:0;background:linear-gradient(#061225a8,transparent 32%,transparent 53%,#071427e8 87%,#071427)}
 #foe{position:absolute;width:60%;right:5%;text-align:right;text-shadow:0 1px 4px black}
 #floor{position:absolute;top:5%;left:5%;font:italic bold clamp(18px,4vw,46px) Georgia;color:var(--gold);text-shadow:0 2px 5px #051325}
@@ -517,6 +517,73 @@ html,body{overscroll-behavior-y:contain}
 #realm[data-mode="fight"] #rInfo::after{content:"";display:block;width:min(170px,40vw);height:3px;background:linear-gradient(90deg,#ff867b var(--life23),#592c41 var(--life23))}
 #realm[data-mode="fight"] #bar20 small{white-space:nowrap}
 @media(max-width:360px){#realm[data-mode="fight"] #bar20 button{font-size:10px;min-width:53px}#realm[data-mode="fight"] #bar20 small{font-size:9px}}
+
+/* 24 · 生存整備 */
+#content .choice24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:10px 0}
+#content .choice24.maps{grid-template-columns:repeat(3,minmax(0,1fr))}
+#content .choice24.path{grid-template-columns:repeat(5,minmax(0,1fr))}
+#content .choice24 button{padding:7px 3px;min-width:0;min-height:42px;border-radius:6px;margin:0;line-height:1.4;font-size:14px;color:#e8f6fe;box-shadow:inset 0 -3px #0b1a2a;border:1px solid #4b7186;background:#172f43}
+#content .choice24 button[aria-pressed=true],#content .path button:enabled,#content [data-start=wild]:enabled{color:#ffdf94;border-color:var(--class24,#ffc970);background:linear-gradient(130deg,#35475b,#1c3c4a)}
+#content .choice24 button:disabled{color:#8c9daa;background:#112136;border-color:#293f56}
+#content .choice24 strong{color:var(--class24);font-size:16px;letter-spacing:.06em}
+#content .choice24 small{display:block;font-size:12px;line-height:1.6;color:#cce1ee}
+#content .choice24 [data-job]{text-align:left;padding-left:12px;border-left:4px solid var(--class24)}
+#trait24{color:#ffdf9b;font-size:13px;line-height:1.7}
+#copyMsg:empty{display:none}
+#content summary{cursor:pointer;color:#a9e6e3;padding-bottom:8px}
+#content #roster{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+#roster .pair{font-size:12px;padding:4px 1px}
+#rTop,#arenaBadge,#tools23,#hero,#foe,#bar20,#teamPanel{font-variant-numeric:tabular-nums}
+#realm[data-mode=fight] #tools23{right:max(9px,env(safe-area-inset-right));grid-template-columns:repeat(2,minmax(0,1fr));width:clamp(226px,24vw,298px);isolation:isolate}
+#realm #tools23 button{font-size:12px;min-height:38px;padding:4px 1px;overflow:hidden}
+#realm #tools23 button:nth-child(3){grid-column:span 2;color:#ffdb8f;background:#392f36;border-color:#ca9659}
+#realm #tools23 button:nth-child(3).poor{color:#e0c9aa;background:#222938}
+#realm #tools23 button:nth-child(6){grid-column:span 2}
+#realm #tools23 button:not(.poor):enabled:active,#play #attack:enabled:active{transform:translateY(2px);box-shadow:none}
+#realm #tools23 button[hidden]{display:none}
+#realm #bar20 button b svg{filter:none}
+#realm #folk .near24{outline:2px solid #ffda84;outline-offset:1px;z-index:3}
+#realm #folk .person:not(.near24):not(:hover):not(:focus-visible) small{opacity:.54}
+#realm #folk .person{width:52px;height:52px;z-index:2}
+#realm #folk .pin:before{content:'';position:absolute;inset:-9px -4px}
+#realm #folk .pin{z-index:1}
+#realm #folk .pin.near24{color:#0c192d;background:#ffe198}
+#realm[data-mode=work] #arenaBadge{display:none}
+#pick #choices [data-tier="2"]{box-shadow:inset 0 0 15px #dd8cf225;border-color:#e998ff}
+#play #foe #intent{margin-top:3px}
+#play #attack:not(:disabled){box-shadow:0 3px #935828}
+@media(max-width:840px),(max-height:520px){
+ #realm[data-mode=fight] #tools23{width:196px;gap:3px}
+ #realm #tools23 button{font-size:11px;min-height:32px}
+ #play #values svg{display:inline-block;width:12px;height:12px;vertical-align:middle}
+}
+@media(max-height:560px) and (min-width:580px){
+ #realm[data-mode=fight] #tools23{width:clamp(248px,34vw,322px);grid-template-columns:repeat(3,minmax(0,1fr))}
+ #realm #tools23 button:nth-child(3){grid-row:2;grid-column:1/3}
+ #realm #tools23 button:nth-child(4){grid-row:2;grid-column:3}
+ #realm #tools23 button:nth-child(6){grid-row:1;grid-column:3}
+ #realm #tools23 button:nth-child(5){grid-row:3;grid-column:3}
+ #realm #tools23 button:nth-child(9){grid-column:2/4}
+ #realm[data-mode=fight] #read20{left:37%;bottom:8px}
+ #realm[data-mode=fight] #rTip{left:38%;bottom:34px;max-width:28%}
+}
+@media(max-width:579px){
+ #realm[data-mode=fight] #tools23{top:86px;width:184px}
+ #content #roster{grid-template-columns:1fr}
+ #content .choice24 button{font-size:13px}
+ #content .choice24 small{font-size:11px}
+ #realm[data-mode=fight] #rInfo{font-size:12px}
+}
+@media(max-height:380px){
+ #realm[data-mode=fight] #tools23{max-height:calc(100dvh - 185px);overflow:auto}
+ #realm #tools23 button{min-height:30px}
+}
+@media(prefers-reduced-motion:reduce){#realm *,#play *{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+#play #objective{background:linear-gradient(90deg,#9af8e0 var(--weak24,0%),#0000 0) left bottom/100% 2px no-repeat;padding-bottom:3px}
+#board.star24 i:is(:first-child,:nth-child(6),:nth-child(25),:nth-child(30)){box-shadow:inset 0 0 0 2px #ffd98b;background-color:#644b26}
+#board.bridge24 i:is(:nth-child(6n+1),:nth-child(6n)){border-block:2px solid #73ead2}
+@media(max-width:600px){#play #trailbar span[data-far24]{display:none}}
 </style><div id="dream" hidden></div><div id="home">
  <div class="art"></div>
  <div class="menu">
@@ -570,7 +637,9 @@ html,body{overscroll-behavior-y:contain}
     [2, "法術共鳴", "達到 6 Combo，額外施放一次本回合的魔法傷害。"],
     [0, "水幕", "每組治療珠抵擋本回合 50 點反擊傷害，可累積。"],
     [1, "再動", "每 4 Combo 恢復 2 步，每回合最多 6 步。限時改為每 4 連擊增傷 5%，最多 15%。"],
-    [0, "汲取", "攻擊後回復總傷害的 5%，上限 300 點。"]
+    [0, "汲取", "攻擊後回復總傷害的 5%，上限 300 點。"],
+    [1, "星角刻印", "每組碰到盤面四角的珠子，該系再加 0.5 倍。"],
+    [1, "星橋", "同一批的消除同時觸及左右邊界，觸發範圍攻擊並獲得 40 護盾。"]
   ];
   var specs = [
     [0, 2, 340, 13],
@@ -631,9 +700,11 @@ html,body{overscroll-behavior-y:contain}
     }
     function paint2() {
       state.board.classList.remove("holding");
+      state.board.classList.toggle("star24", state.has("星角刻印"));
+      state.board.classList.toggle("bridge24", state.has("星橋"));
       state.cells.forEach((el, i) => {
         let t = state.a[i];
-        el.className = "";
+        if (el.className) el.className = "";
         if (!el.firstChild) el.appendChild(document.createElement("em"));
         let stone = el.firstChild;
         if (stone.dataset.type !== String(t)) {
@@ -741,7 +812,12 @@ html,body{overscroll-behavior-y:contain}
       state.$("forecast").hidden = true;
       state.stopClock();
       if (state.timed) state.gauge();
-      if (!scan2().length) {
+      const matched = scan2().length;
+      if (matched && g.moves && g.id != null && g.size && !state.eco && !state.reduced.matches) {
+        const el = state.cells[g.p].firstChild, dx = g.x - g.left - g.p % 6 * g.w, dy = g.y - g.top - Math.floor(g.p / 6) * g.h - g.lift;
+        el.animate?.([{ transform: "translate(" + dx + "px," + dy + "px) scale(1.05)" }, { transform: "none" }], { duration: 100, easing: "ease-out" });
+      }
+      if (!matched) {
         if (state.timed && (g.moves || state.ms <= 0)) {
           state.spentFloor += g.moves;
           paint2();
@@ -776,6 +852,10 @@ html,body{overscroll-behavior-y:contain}
       let before = state.combo, cascade = false;
       for (let groups = scan2(); groups.length; groups = scan2()) {
         if (!cascade && state.has("四象之力") && new Set(groups.map((g) => state.a[g[0]])).size === 4) state.quartet = true;
+        if (state.has("星橋") && groups.some((g) => g.some((i) => i % 6 === 0)) && groups.some((g) => g.some((i) => i % 6 === 5))) {
+          state.area = true;
+          state.shield += 40;
+        }
         let twin = state.has("雙弦") && groups.filter((g) => state.a[g[0]] === 1).length >= 2;
         for (let g of groups) {
           let type = state.a[g[0]], mid = g[Math.floor(g.length / 2)], notice = "";
@@ -803,6 +883,10 @@ html,body{overscroll-behavior-y:contain}
           if (state.combo === 10 || state.combo === 20) state.cinematic(state.combo === 20);
           state.stats.peak = Math.max(state.stats.peak, state.combo);
           state.sum[type] += 1 + (g.length - 3) * 0.5;
+          if (state.has("星角刻印") && g.some((i) => [0, 5, 24, 29].includes(i))) {
+            state.sum[type] += 0.5;
+            notice += " 星角 +0.5";
+          }
           if (type === 0 && g.length === 3 && state.has("快劍")) state.sum[0] += 0.5;
           if (type === 1 && g.length >= 4 && state.has("穿雲")) state.sum[1] += 1.5;
           if (type === 2 && g.length >= 5 && state.has("星爆")) state.sum[2] += 1 + (g.length - 3) * 0.5;
@@ -834,7 +918,7 @@ html,body{overscroll-behavior-y:contain}
           state.rune(type, mid);
           state.chime(state.combo - before);
           state.pop(state.board, Math.min(81, Math.max(19, (mid % 6 + 0.5) * 100 / 6)), Math.max(16, (Math.floor(mid / 6) + 0.5) * 20), state.combo + " Combo", state.colors[type]);
-          state.$("combo").animate?.([{ transform: "scale(1.6)", color: "white" }, { transform: "scale(1)" }], 220);
+          if (!state.reduced.matches) state.$("combo").animate?.([{ transform: state.combo % 5 ? "scale(1.25)" : "scale(1.6)", color: "white" }, { transform: "scale(1)" }], 220);
           state.update(state.orbNames[type] + " × " + g.length + "　" + notice);
           await state.wait(state.combo - before < 6 ? 135 : 90);
         }
@@ -914,7 +998,11 @@ html,body{overscroll-behavior-y:contain}
       state.$("def").textContent = "物防 " + defense2(false, weak) + "%　魔防 " + defense2(true, weak) + "%　" + (state.boss() ? ["「你連我的披風都碰不到。」", "「還有幾步能走？」", "「撐得過這一下嗎？」"][(state.round - 1) % 3] : "同組五消 · 其他敵人受 " + (state.has("迴響震波") ? 70 : 45) + "% 傷害");
       if (state.boss()) state.$("def").textContent += " · " + state.powers[state.stage / 10 - 1] + (state.stage === 90 && state.foe <= state.maxhp() / 2 ? "【第二階段】" : "");
       else if (state.elite) state.$("def").textContent += " · 菁英 +90 金";
-      state.$("objective").textContent = goal ? weak ? "破防 · 增傷 50%" : goal : "";
+      const objective = state.$("objective");
+      const type = state.stage % 30, progress = type === 10 ? Math.min(8, state.combo) : type === 20 ? Number(state.sum[3] > 0) : state.sum.filter((x) => x > 0).length;
+      const max = type === 10 ? 8 : type === 20 ? 1 : 4;
+      objective.textContent = goal ? weak ? "本回合破防 · 增傷 50%" : goal + " " + progress + "/" + max : "";
+      objective.style.setProperty("--weak24", goal ? 100 * progress / max + "%" : "0%");
       state.$("enemy").textContent = state.foeName() + " × " + state.living().length + "　" + state.foe + " / " + state.maxhp();
       state.$("intent").textContent = state.foe ? "第 " + state.round + " 回合　" + state.incoming() + " " + state.counter() + "　護盾 " + state.shield : "已擊破";
       state.$("eh").max = state.maxhp();
@@ -924,7 +1012,7 @@ html,body{overscroll-behavior-y:contain}
       for (let m of state.mobs) m.el.firstChild.value = m.hp;
     }
     async function strike2(power, second) {
-      let gain = 0, base = power;
+      let gain2 = 0, base = power;
       for (let [idx, m] of state.living().entries()) {
         let splash = idx && state.area ? Math.round(base * (state.has("迴響震波") ? 0.7 : 0.45)) : 0;
         if (power + splash <= 0) break;
@@ -935,7 +1023,7 @@ html,body{overscroll-behavior-y:contain}
         hud2();
         state.impact(!m.hp);
         state.pop(state.arena, m.x, 34, (splash ? "波及 " : second ? "追擊 " : "") + "−" + hit, "#ff7446");
-        m.el.animate([{ filter: "brightness(4)", transform: "translateX(-45%)" }, { filter: "brightness(1)", transform: "translateX(-50%)" }], 190);
+        if (!state.reduced.matches) m.el.animate([{ transform: "translateX(-50%) scale(1.11)", opacity: 0.68 }, { transform: "translateX(-46%) scale(.96)", offset: 0.46 }, { transform: "translateX(-50%)" }], 205);
         if (!m.hp) {
           if (state.boss() && !state.eco) {
             m.el.animate([{ filter: "brightness(3)" }, { opacity: 0, filter: "blur(7px)" }], { duration: 620, fill: "forwards" });
@@ -954,7 +1042,7 @@ html,body{overscroll-behavior-y:contain}
           let gold = state.dev ? 0 : state.boss() ? 100 + state.stage : 18 + Math.floor(state.stage / 5);
           state.earnedFloor += gold;
           state.stats.kills++;
-          gain += m.reward;
+          gain2 += m.reward;
           state.floorExp += m.reward;
           state.xp += m.reward;
           let up = state.xp >= state.requirement();
@@ -971,7 +1059,7 @@ html,body{overscroll-behavior-y:contain}
           await state.wait(power && state.foe ? 280 : 710);
         } else await state.wait(325);
       }
-      return gain;
+      return gain2;
     }
     function totals2(weak = weakness2()[1]) {
       let v = state.sum.map((x, i) => Math.round(x * (state.bonus[i] + (i === 3 ? 0 : state.meta.up[0] * 5)) * (i === 3 ? 1 : state.multiplier() * (100 - defense2(i === 2, weak)) / 100)));
@@ -990,13 +1078,13 @@ html,body{overscroll-behavior-y:contain}
       let base = Math.floor((state.stage - 1) / 10) * 10;
       state.$("trailbar").innerHTML = "<b>" + state.chapter() + "</b>" + Array.from({ length: 10 }, (_, i) => {
         let f = base + i + 1;
-        return '<span class="' + (f === state.stage ? "current" : f < state.stage ? "reached" : "") + '">' + f + (i === 9 ? " ♛" : i === 8 ? " ✦" : "") + "</span>";
+        return "<span " + (Math.abs(f - state.stage) > 2 ? "data-far24 " : "") + 'class="' + (f === state.stage ? "current" : f < state.stage ? "reached" : "") + '">' + f + (i === 9 ? " ♛" : i === 8 ? " ✦" : "") + "</span>";
       }).join("") + "<small>最高 " + state.stats.peak + " Combo</small>";
     }
     function floorUI2() {
       showFloor2();
       state.$("floor").textContent = String(state.stage).padStart(2, "0") + " F";
-      state.$("scene").style.setProperty("--tint", (state.stage - 1) % 6 * 13 + "deg");
+      state.$("scene").style.setProperty("--sky24", ["#102535", "#221738", "#36142b", "#12263d", "#311b12", "#173e39"][(state.stage - 1) % 6]);
       if (!state.reduced.matches && !state.eco && state.stage > 1 && state.foe === state.maxhp()) state.$("scene").animate?.([{ transform: "translateY(-35%) scale(1.8)", opacity: 0.2 }, { transform: "none", opacity: 1 }], 750);
     }
     function turn2() {
@@ -1035,6 +1123,11 @@ html,body{overscroll-behavior-y:contain}
       spawn2();
       state.bonus = [100, 100, 100, 100];
       state.cards = [];
+      if (state.meta.world?.stamp24 === 1) {
+        state.cards.push("星角刻印");
+        state.meta.world.stamp24 = 0;
+        state.keep();
+      }
       state.convert = state.lost = state.busy = false;
       state.drag = null;
       state.a = [];
@@ -1149,7 +1242,7 @@ html,body{overscroll-behavior-y:contain}
 
   // src/effects.js
   function createEffects(state) {
-    function impact2(heavy = false) {
+    function impact3(heavy = false) {
       state.tone(heavy ? 148 : 208, 38, heavy ? 0.31 : 0.21, heavy ? 0.56 : 0.27, 0, "triangle");
       state.tone(104, 42, 0.18, 0.25);
       state.tone(2200, 630, 0.075, 0.072, 0, "triangle");
@@ -1267,7 +1360,7 @@ html,body{overscroll-behavior-y:contain}
       if (big) state.arena.animate([{ filter: "brightness(.45)" }, { filter: "brightness(1.25)" }, { filter: "none" }], 800);
       [330, 494, 660, 988].forEach((n, i) => state.tone(n, n, 0.09, 0.4, i * 0.07));
     }
-    return { impact: impact2, flecks: flecks2, drawSparks: drawSparks2, rune: rune2, pop: pop2, dustLights: dustLights2, cast: cast2, cinematic: cinematic2 };
+    return { impact: impact3, flecks: flecks2, drawSparks: drawSparks2, rune: rune2, pop: pop2, dustLights: dustLights2, cast: cast2, cinematic: cinematic2 };
   }
 
   // src/audio.js
@@ -1813,6 +1906,7 @@ html,body{overscroll-behavior-y:contain}
         for (const [k, m] of Object.entries(v.records)) check2(state.integer(+k, 1, 90) && Array.isArray(m) && m.length === 2 && m.every((n) => state.integer(n)));
         const w = v.world ??= {};
         check2(record2(w));
+        for (const [k, max] of [["stamp24", 1], ["job24", 3], ["map24", 2], ["teamWave", 1e9], ["teamKills", 1e12]]) check2(state.integer(w[k] ?? 0, 0, max));
         w.evo = fit2(w.evo, 8, 0, 0, 3);
         w.friend = fit2(w.friend, 11);
         for (const k of ["day", "part", "ore", "fish", "leaf", "grain", "shard", "food", "crop", "quests", "wins", "best", "bestWave", "sentinels", "maxKills", "fieldLevel", "story", "depth", "returns"]) check2(state.integer(w[k] ?? 0));
@@ -2006,6 +2100,7 @@ html,body{overscroll-behavior-y:contain}
       if (!state.choices.length || state.choices.some((n) => !index.has(n))) roll2();
       for (let n of state.choices) {
         let [tier, name, desc, apply] = index.get(n), el = document.createElement("button");
+        el.dataset.tier = tier;
         el.innerHTML = "銀金彩"[tier] + "　" + name + "<small>" + desc + "</small>";
         el.style.color = state.inks[tier];
         el.onclick = () => {
@@ -2347,6 +2442,69 @@ html,body{overscroll-behavior-y:contain}
     return { snapshot, session21, seal21, open21, vault21, remember21, alert21, cloudMenu, transfer21, archive, restoreCopy };
   }
 
+  // src/path.js
+  var fixed = [[600, 123, 60], [328, 201, 60], [889, 194, 61], [164, 386, 57], [1075, 380, 56], [288, 563, 56], [872, 613, 61], [110, 79, 36]];
+  var obstacles = (s) => fixed.concat(s.people.slice(s.nodes.length).map((p) => [p.x, p.y, 20]));
+  function slide(s, p) {
+    for (const [x, y, r] of obstacles(s)) {
+      let dx = p.x - x, dy = p.y - y;
+      if (dx * dx + dy * dy >= r * r) continue;
+      const a2 = Math.atan2(dy, dx);
+      p.x = x + r * Math.cos(a2);
+      p.y = y + r * Math.sin(a2);
+    }
+    p.x = s.clamp(p.x, 48, 1152);
+    p.y = s.clamp(p.y, 80, 734);
+  }
+  function route24(s, x, y, fn) {
+    const list = obstacles(s);
+    const open = (u, v) => !list.some(([a2, b, r]) => (a2 - u) ** 2 + (b - v) ** 2 < (r + 2) ** 2);
+    function segment(p2, q) {
+      const n = Math.ceil(s.dist(p2, q) / 6);
+      for (let i = 1; i <= n; i++) if (!open(p2.x + (q.x - p2.x) * i / n, p2.y + (q.y - p2.y) * i / n)) return false;
+      return true;
+    }
+    const target = { x, y }, from = s.player;
+    if (segment(from, target)) return target;
+    const w = 70, h = 41, size = w * h, point = (i) => ({ x: 48 + i % w * 16, y: 80 + Math.floor(i / w) * 16 });
+    const start2 = Math.round((from.x - 48) / 16) + w * Math.round((from.y - 80) / 16);
+    const todo = [start2], prev = new Int32Array(size).fill(-1);
+    prev[start2] = start2;
+    let best = start2, bestD = Infinity;
+    for (let i = 0; i < todo.length; i++) {
+      const k = todo[i], p2 = point(k), d = s.dist(p2, target);
+      if (d < bestD) {
+        best = k;
+        bestD = d;
+      }
+      if (bestD <= (fn ? 44 : 9)) break;
+      for (const n of [k - 1, k + 1, k - w, k + w]) {
+        if (prev[n] !== -1 || Math.abs(n % w - k % w) > 1) continue;
+        const q = point(n);
+        if (!open(q.x, q.y)) continue;
+        prev[n] = k;
+        todo.push(n);
+      }
+    }
+    const path = [];
+    for (let i = best; i !== start2; i = prev[i]) path.push(point(i));
+    if (fn && bestD > 88) {
+      s.say("入口被擋住了，試試從另一側靠近");
+      return null;
+    }
+    let p = from, first = null;
+    while (path.length) {
+      let i = 0;
+      while (i < path.length - 1 && !segment(p, path[i])) i++;
+      const next = path[i];
+      if (first) p.next = next;
+      else first = next;
+      p = next;
+      path.length = i;
+    }
+    return first || { x: from.x, y: from.y };
+  }
+
   // src/town.js
   function createTown(state) {
     function resize() {
@@ -2410,8 +2568,11 @@ html,body{overscroll-behavior-y:contain}
       persist();
     }
     function go(x, y, fn) {
-      state.goal = { x: state.clamp(x, 48, 1152), y: state.clamp(y, 80, 734) };
-      state.act = fn;
+      if (state.sheet.open) return;
+      state.keys.clear();
+      state.joystick = null;
+      state.goal = route24(state, state.clamp(x, 48, 1152), state.clamp(y, 80, 734), fn);
+      state.act = state.goal ? fn : null;
     }
     function town() {
       state.work = null;
@@ -2435,7 +2596,8 @@ html,body{overscroll-behavior-y:contain}
       ;
       drawPins();
       state.$("clockTown").hidden = false;
-      state.$("rExit").textContent = "主畫面";
+      state.$("rExit").textContent = state.party ? "選單" : "主畫面";
+      state.$("arenaBadge").style.color = "";
       state.$("arenaBadge").textContent = "";
       buttons([["地圖", mapMenu], ["背包", inventory], ["生存戰", state.survival], ["遠征", expedition], ["技能", () => state.kit()]]);
       state.teamHUD();
@@ -2494,7 +2656,21 @@ html,body{overscroll-behavior-y:contain}
       say(m);
     }
     function inventory() {
-      state.panel("行囊與紀錄", state.bag() + "<p>生存最高 " + (state.W.bestWave || 0) + " 波　單場 " + (state.W.maxKills || 0) + " 擊破<br>守門者 " + (state.W.sentinels || 0) + " 次　舊版通關 " + state.W.wins + " 次<br>公會委託 " + state.W.quests + " 次　遠征成功 " + (state.W.returns || 0) + " 次</p>便當會在生存戰或遠征出發時自動使用一份。", [["精靈進化", evolve], ["碎片手札", journalWorld], ["公會委託", guild]]);
+      state.panel("行囊與紀錄", state.bag() + "<p>生存最高 " + (state.W.bestWave || 0) + " 波　單場 " + (state.W.maxKills || 0) + " 擊破<br>守門者 " + (state.W.sentinels || 0) + " 次　舊版通關 " + state.W.wins + " 次<br>公會委託 " + state.W.quests + " 次　遠征成功 " + (state.W.returns || 0) + " 次</p>便當會在生存戰或遠征出發時自動使用一份。", [
+        ["精靈進化", evolve],
+        ["碎片手札", journalWorld],
+        ["公會委託", guild],
+        [state.W.stamp24 ? "星角刻印已備好 · 下次新攀登生效" : "製作星角刻印 · 便當 1 ＋ 礦 3", () => {
+          const w = state.W;
+          if (w.stamp24) return sayClose("已備好刻印，從第 1 層新出發就會生效");
+          if (!w.food || w.ore < 3) return sayClose("到咖啡屋做便當，再到礦洞收集 3 礦石");
+          w.food--;
+          w.ore -= 3;
+          w.stamp24 = 1;
+          persist();
+          sayClose("新攀登將自帶星角刻印，四角消除 +0.5 倍");
+        }]
+      ]);
     }
     function journalWorld() {
       let ok = [state.W.part === 3, state.weather() === "細雨", state.W.returns > 0, state.W.friend.some((x) => x >= 4)][state.W.story];
@@ -2532,7 +2708,7 @@ html,body{overscroll-behavior-y:contain}
       }]] : [], ["管理同行精靈", () => state.petsUI()]]);
     }
     function place(i) {
-      if (state.party && [0, 10, 11].includes(i)) return state.roomMenu();
+      if (state.party && [0, 6, 7, 8, 9, 10, 11].includes(i)) return state.roomMenu();
       if (i === 0) return tower();
       if (i === 1) return guild();
       if (i === 2) return state.panel("咖啡屋 · 安娜的食譜", state.bag() + "<p>一份便當能讓生存戰初始生命 +40，或讓遠征多走 4 步。</p>", [["香草烤魚　魚 1 ＋ 香草 1", () => cook("fish")], ["香草麵包　小麥 1 ＋ 香草 1", () => cook("grain")]]);
@@ -2887,9 +3063,15 @@ html,body{overscroll-behavior-y:contain}
   var SAFE = 160;
   var gates = [[-445, 0], [445, 0], [0, -317], [0, 317], [-411, -285], [411, -285], [-411, 285], [411, 285], [-246, 0], [246, 0], [0, -205], [0, 205]].map(([x, y]) => ({ x, y }));
   var rocks = [[-144, -113], [144, 113], [144, -113], [-144, 113], [-328, -180], [328, 180], [-328, 180], [328, -180]].map(([x, y]) => ({ x, y }));
+  var patterns = [
+    rocks,
+    [-330, -205, -80, 80, 205, 330].flatMap((x) => [-100, 100].map((y) => ({ x, y }))),
+    Array.from({ length: 12 }, (_, i) => ({ x: Math.round(244 * Math.cos((i + 0.5) * Math.PI / 6)), y: Math.round(176 * Math.sin((i + 0.5) * Math.PI / 6)) }))
+  ];
+  var terrain = (id) => patterns[id] || rocks;
   var names = ["爪獸", "咒翼", "重甲", "守門者", "突擊獸", "爆裂孢子", "寶箱怪"];
   function contain(p, r = 14, steer = false) {
-    for (const k of rocks) {
+    for (const k of terrain(p.mapId)) {
       let dx = p.x - k.x, dy = p.y - k.y, d = Math.hypot(dx, dy);
       if (d >= r + 22) continue;
       const a2 = Math.atan2(dy, dx) + (steer ? (p.turn || 1) * Math.min(0.075, (r + 22 - d) * 0.022) : 0);
@@ -2902,54 +3084,58 @@ html,body{overscroll-behavior-y:contain}
   function plan(n) {
     const boss2 = n % 5 === 0, cache = n % 5 === 3;
     const count = Math.min(300, 9 + Math.floor(n * 1.08) + Math.floor(Math.sqrt(n) * 1.4));
-    return { n, boss: boss2, cache, count, label: boss2 ? "守門者" : cache ? "寶箱怪出沒" : n % 5 === 4 ? "爆裂潮" : n % 5 === 2 ? "突擊隊" : "裂隙群襲" };
+    const mod = n < 6 ? "" : ["", "狂暴", "血月", "豐收", ""][n % 5];
+    return { n, boss: boss2, cache, mod, count: mod === "豐收" ? Math.min(300, Math.ceil(count * 1.3)) : count, label: boss2 ? "守門者" : cache ? "寶箱怪出沒" : n % 5 === 4 ? "爆裂潮" : n % 5 === 2 ? "突擊隊" : "裂隙群襲" };
   }
   function startWave(f) {
     const p = plan(++f.wave);
-    f.deadline = f.time + 30;
-    f.nextSpawn = f.time + 0.65;
+    f.deadline = (f.pace ?? f.time) + 30;
+    f.nextSpawn = (f.pace ?? f.time) + 0.65;
     f.sent = 0;
     f.plan = p;
+    f.festival = p.mod === "豐收";
     f.waves.set(f.wave, p.count);
-    f.banner = "第 " + p.n + " 波　" + p.label + "  × " + p.count;
+    f.banner = "第 " + p.n + " 波　" + (p.mod ? p.mod + " · " : "") + p.label + "  × " + p.count;
     f.bannerEnd = f.time + 1.75;
   }
   function gateFrom(p, rand2) {
     const start2 = Math.floor(rand2() * gates.length);
-    for (let j = 0; j < gates.length; j++) {
+    for (const margin of [34, 0]) for (let j = 0; j < gates.length; j++) {
       const g = gates[(start2 + j) % gates.length];
-      if ((p.x - g.x) ** 2 + (p.y - g.y) ** 2 >= (SAFE + 34) ** 2) return g;
+      if ((p.safePoints || [p]).every((q) => (q.x - g.x) ** 2 + (q.y - g.y) ** 2 >= (SAFE + margin) ** 2)) return g;
     }
   }
   function born(f, kind, wave, rand2, origin = gateFrom(f, rand2)) {
-    let p = { x: origin.x + (rand2() - 0.5) * 46, y: origin.y + (rand2() - 0.5) * 46 };
+    let p = { mapId: f.mapId, x: origin.x + (rand2() - 0.5) * 46, y: origin.y + (rand2() - 0.5) * 46 };
     const r = [13, 13, 20, 31, 14, 14, 18][kind];
     contain(p, r);
-    if ((p.x - f.x) ** 2 + (p.y - f.y) ** 2 < SAFE * SAFE) p = { ...gateFrom(f, rand2) };
-    const hpScale = 1 + 0.062 * (wave - 1) + 11e-4 * (wave - 1) ** 2;
-    const hp = Math.round(kind === 3 ? (460 + wave * 51 + Math.min(35, f.l) * 50) * (1 + wave * 0.034) : [20, 22, 58, 0, 31, 22, 92][kind] * hpScale);
-    const e = { ...p, hp, max: hp, wave, kind, r, flash: 0, phase: 1, cd: kind === 3 ? 0.8 : 1 + rand2(), turn: rand2() < 0.5 ? -1 : 1 };
+    if (!(f.safePoints || [f]).every((q) => (p.x - q.x) ** 2 + (p.y - q.y) ** 2 >= SAFE * SAFE)) p = { ...gateFrom(f, rand2), mapId: f.mapId };
+    const mod = plan(wave).mod;
+    const hpScale = (1 + 0.053 * (wave - 1) + 94e-5 * (wave - 1) ** 2) * (mod === "血月" ? 1.3 : 1) * (1 + 0.42 * ((f.size || 1) - 1));
+    const hp = Math.round(kind === 3 ? (460 + wave * 51 + Math.min(35, f.l) * 50) * (1 + wave * 0.034) * (1 + 0.65 * ((f.size || 1) - 1)) : [20, 22, 58, 0, 31, 22, 92][kind] * hpScale);
+    const affix = wave >= 8 && kind !== 3 && rand2() < 0.13 ? 1 + Math.floor(rand2() * 4) : 0;
+    const e = { ...p, mod, id: f.serial = (f.serial || 0) + 1, affix, shield: affix === 2 ? Math.ceil(hp * 0.45) : 0, hp, max: hp, wave, kind, r, flash: 0, phase: 1, cd: kind === 3 ? 0.8 : 1 + rand2(), turn: rand2() < 0.5 ? -1 : 1 };
     f.en.push(e);
     return e;
   }
   function schedule(f, rand2) {
-    if (!f.waves.size || f.time + 1e-6 >= f.deadline) startWave(f);
+    if (!f.waves.size || (f.pace ?? f.time) + 1e-6 >= f.deadline) startWave(f);
     const p = f.plan;
     f.reserves ??= [];
     const waiting = f.reserves[0];
     if (waiting && f.en.length + f.pending.length < 308) {
       const count = Math.min(6, waiting.count, 308 - f.en.length - f.pending.length);
-      for (let i = 0; i < count; i++) f.pending.push({ g: gateFrom(f, rand2), kind: waiting.kind, wave: waiting.wave, due: f.time + 0.6 + i * 0.045 });
+      for (let i = 0; i < count; i++) f.pending.push({ g: gateFrom(f, rand2), kind: waiting.kind, wave: waiting.wave, due: (f.pace ?? f.time) + 0.6 + i * 0.045 });
       waiting.count -= count;
       if (!waiting.count) f.reserves.shift();
     }
-    if (f.sent < p.count && f.time >= f.nextSpawn) {
+    if (f.sent < p.count && (f.pace ?? f.time) >= f.nextSpawn) {
       const batch = Math.min(p.count - f.sent, Math.ceil(p.count / 4));
       const g = gateFrom(f, rand2);
       for (let j = 0; j < batch; j++) {
         const u = rand2(), kind = f.sent === 0 && p.boss ? 3 : f.sent === 0 && p.cache ? 6 : p.n >= 4 && u < (p.n % 5 === 4 ? 0.33 : 0.09) ? 5 : p.n >= 2 && u < 0.25 ? 4 : p.n >= 3 && u < 0.39 ? 2 : p.n >= 2 && u < 0.57 ? 1 : 0;
         if (f.en.length + f.pending.length < 320 || kind === 3 && f.en.length + f.pending.length < 336) {
-          f.pending.push({ g: j % 3 ? g : gateFrom(f, rand2), kind, wave: p.n, due: f.time + 0.62 + j * 0.035 });
+          f.pending.push({ g: j % 3 ? g : gateFrom(f, rand2), kind, wave: p.n, due: (f.pace ?? f.time) + 0.62 + j * 0.035 });
         } else {
           let row;
           for (let h = f.reserves.length - 1; h >= 0 && f.reserves[h].wave === p.n; h--) if (f.reserves[h].kind === kind) {
@@ -2961,11 +3147,11 @@ html,body{overscroll-behavior-y:contain}
         }
         f.sent++;
       }
-      f.nextSpawn = f.time + 2.1;
+      f.nextSpawn = (f.pace ?? f.time) + 2.1;
     }
     for (let j = f.pending.length - 1; j >= 0; j--) {
       const a2 = f.pending[j];
-      if (f.time < a2.due) continue;
+      if ((f.pace ?? f.time) < a2.due) continue;
       born(f, a2.kind, a2.wave, rand2, a2.g);
       f.pending.splice(j, 1);
     }
@@ -2978,26 +3164,116 @@ html,body{overscroll-behavior-y:contain}
     else f.waves.delete(e.wave);
     while (f.cleared < f.wave && !f.waves.has(f.cleared + 1)) f.cleared++;
   }
-  function improve(f, k, dev2) {
-    if (!["hpUp", "atkUp"].includes(k)) return false;
-    const cost = price(f, k);
-    if (!Number.isFinite(cost) || !dev2 && f.energy < cost) return false;
-    if (!dev2) f.energy -= cost;
-    f[k]++;
-    if (k === "hpUp") {
-      f.max += 15;
-      f.hp = Math.min(f.max, f.hp + 30);
-    }
-    return true;
-  }
-  var price = (f, k) => f[k] >= 12 ? Infinity : 180 + f[k] * 100 + f[k] ** 2 * 14;
   function loot(f, retreat) {
-    const base = Math.floor(f.kills / 3) + f.cleared * 4;
+    const base = Math.floor((f.teamKills ?? f.kills) / 3) + f.cleared * 4;
     return {
-      gold: Math.floor(base * (retreat ? 0.75 : 0.5)) + f.bosses * 60 + f.chests * 18,
-      ore: Math.floor(f.kills / 100) * 5,
+      gold: Math.floor(base * (retreat ? 0.75 : 0.5)) + f.bosses * 60 + Math.floor(f.cleared / 10) * 100 + f.chests * 18,
+      ore: Math.floor((f.teamKills ?? f.kills) / 100) * 5,
       shards: f.bosses + f.chests
     };
+  }
+
+  // src/loadout.js
+  var weapons = [
+    { job: "星術師", icon: "✧", col: "#81efff", names: ["小法杖", "流星杖", "星環法杖", "魔導師杖"], hint: "群攻 · 爆炸範圍加大", traits: ["單發奧彈", "雙星齊發", "三連星爆", "五星擴散爆破"], damage: [24, 26, 29, 34], delay: [0.32, 0.31, 0.29, 0.26] },
+    { job: "遊俠", icon: "➶", col: "#90f2af", names: ["短弓", "風弩", "裂甲弓", "穿雲神弩"], hint: "快攻 · 穿盾與貫穿", traits: ["高速單箭", "貫穿兩體", "雙箭破甲", "三線貫穿五體"], damage: [23, 31, 33, 40], delay: [0.265, 0.22, 0.195, 0.165] },
+    { job: "機巧師", icon: "⚙", col: "#ffbd6c", names: ["火銃", "雙管銃", "霰星砲", "熔核重砲"], hint: "築防 · 設施耐久 +50%", traits: ["近距三連彈", "五發扇射", "七發爆裂彈", "九發熔核彈"], damage: [15, 17, 21, 25], delay: [0.52, 0.48, 0.45, 0.42] },
+    { job: "霜衛", icon: "❄", col: "#c9adff", names: ["冰棱", "凍霧鈴", "寒潮之鐘", "極夜聖鐘"], hint: "控場 · 受傷減少 15%", traits: ["冰彈減速", "彈跳冰晶", "雙重凍霧", "三重連鎖冰封"], damage: [25, 34, 36, 42], delay: [0.32, 0.31, 0.29, 0.27] }
+  ];
+  var maps = ["星墜原野", "斷橋哨站", "霜晶環谷"];
+  var itemCost = { revive: 2400, wall: 125, pulse: 460, aid: 270 };
+  function hero(job = 0, hp = 120, id = 1) {
+    return { id, job, tier: 0, revive: 0, energy: 0, fraction: 0, earned: 0, regen: 0, casts: 0, devices: [], beat: 0, pet: { cd: 0, ticks: 0 }, x: 0, y: 0, hp, max: hp, l: 1, xp: 0, kills: 0, time: 0, fire: 0, inv: 0, levels: [0, 1, 0, 0, 0], hpUp: 0, atkUp: 0, speed: 1, auto: true, trail: 0, lastHit: "", channels: [0, 0, 0], direction: [0, 1], dash: 0, cool: 0, rescue: 0 };
+  }
+  function world(mapId = 0) {
+    return { mapId, time: 0, speed: 1, pace: 0, en: [], shots: [], fx: [], visuals: [], rays: [], wave: 0, cleared: 0, waves: /* @__PURE__ */ new Map(), pending: [], bosses: 0, chests: 0, drops: [], zones: [], serial: 0, teamKills: 0 };
+  }
+  function price(p, k) {
+    if (k === "weapon") return [240, 680, 1380][p.tier] ?? Infinity;
+    if (k === "revive" && p.revive) return Infinity;
+    if (Object.hasOwn(itemCost, k)) return itemCost[k];
+    if (!["hpUp", "atkUp"].includes(k) || p[k] >= 12 || k === "atkUp" && p.tier < 3) return Infinity;
+    return 180 + p[k] * 100 + p[k] ** 2 * 14;
+  }
+  function buy(p, k, free = false, all = [p]) {
+    const n = price(p, k);
+    if (p.hp <= 0 || !Number.isFinite(n) || !free && p.energy < n) return false;
+    if (k === "wall") {
+      const walls = all.flatMap((a2) => a2.devices).filter((o) => o.i === 33 && o.hp > 0);
+      if (walls.length >= 200 || walls.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < 33)) return false;
+      const hp = p.job === 2 ? 600 : 400;
+      p.devices.push({ x: p.x, y: p.y, i: 33, r: 20, hp, maxHp: hp, life: 1, until: 1e12, cd: 1e12, col: "#ffcd78" });
+    } else if (k === "aid") {
+      if (p.hp >= p.max) return false;
+      p.hp = Math.min(p.max, p.hp + Math.ceil(p.max * 0.35));
+    } else if (k === "revive") p.revive = 1;
+    else if (k === "pulse") {
+      if (p.pulse) return false;
+      p.pulse = true;
+    } else if (k === "weapon") p.tier++;
+    else {
+      p[k]++;
+      if (k === "hpUp") {
+        p.max += 15;
+        p.hp = Math.min(p.max, p.hp + 30);
+      }
+    }
+    if (!free) p.energy -= n;
+    return true;
+  }
+  function gain(p, n) {
+    const units = p.fraction + n * (p.speed > 1 ? 6 : 5) * (p.festival ? 2 : 1);
+    const amount = Math.floor(units / 5);
+    p.fraction = units % 5;
+    p.energy += amount;
+    p.earned += amount;
+    return amount;
+  }
+  function fire(p, angle, shot) {
+    const w = weapons[p.job], t = p.tier;
+    const count = [[1, 2, 3, 5], [1, 1, 2, 3], [3, 5, 7, 9], [1, 1, 2, 3]][p.job][t] + Number(!!p.harmony && p.song > p.time);
+    for (let j = 0; j < count; j++) {
+      const d = w.damage[t] * (1 + Math.min(15, p.l - 1) * 0.014);
+      const q = shot(p, angle + (j - (count - 1) / 2) * [0.105, 0.045, 0.095, 0.115][p.job], false, [540, 750, 465, 515][p.job], d, w.col);
+      q.job = p.job;
+      q.tier = t;
+      q.pierce = p.job === 1 ? [1, 2, 3, 5][t] : 1;
+      q.hits = [];
+    }
+    p.fire = w.delay[t] * (p.song > p.time ? 0.52 : 1);
+  }
+  function impact(q, e, f, hit, ring) {
+    const t = q.tier;
+    if (q.hits?.includes(e.id)) return;
+    q.hits?.push(e.id);
+    hit(e, q.d, q.job === 1);
+    if (q.job === 0 && t >= 2 || q.job === 2 && t >= 2) {
+      const r = q.job === 0 ? t === 3 ? 76 : 49 : t === 3 ? 54 : 34;
+      ring(e, q.col, r);
+      for (const z of f.en) if (z !== e && z.hp > 0 && Math.hypot(z.x - e.x, z.y - e.y) < r) hit(z, q.d * 0.48);
+    }
+    if (q.job === 3) {
+      e.chilled = f.time + 1.2;
+      let last = e;
+      for (let k = 0; k < t; k++) {
+        let best, dist2 = 124;
+        for (const z of f.en) if (z.hp > 0 && !q.hits.includes(z.id)) {
+          let d = Math.hypot(z.x - last.x, z.y - last.y);
+          if (d < dist2) {
+            best = z;
+            dist2 = d;
+          }
+        }
+        if (!best) break;
+        f.rays.push({ a: { x: last.x, y: last.y }, b: { x: best.x, y: best.y }, col: q.col, life: 0.17 });
+        q.hits.push(best.id);
+        best.chilled = f.time + 1.3;
+        hit(best, q.d * 0.72);
+        last = best;
+      }
+      if (t === 3) e.freeze = f.time + 0.32;
+    }
+    if (!q.pierce || --q.pierce <= 0) q.ttl = 0;
   }
 
   // src/arsenal.js
@@ -3050,10 +3326,665 @@ html,body{overscroll-behavior-y:contain}
     return "";
   }
 
+  // src/engine.js
+  var dist = (a2, b) => Math.hypot(a2.x - b.x, a2.y - b.y);
+  var closest = (p, list) => list.reduce((a2, b) => dist(a2, p) <= dist(b, p) ? a2 : b);
+  function step(f, players, dt, context) {
+    f.time += dt;
+    f.pace += dt * f.speed;
+    const team = players.filter((p) => p.hp > 0);
+    if (!team.length) return;
+    f.size = players.length;
+    f.l = Math.max(...players.map((p) => p.l));
+    f.safePoints = players.map((p) => ({ x: p.x, y: p.y }));
+    const state = context(team[0]), was = f.wave;
+    schedule(f, state.rand);
+    if (was !== f.wave) state.tone(f.plan.boss ? 122 : 390, f.plan.boss ? 58 : 760, 0.063, 0.28);
+    const ring = (p, col, size) => {
+      if (f.fx.length < (state.eco ? 10 : 68)) f.fx.push({ x: p.x, y: p.y, col, size, life: 0.32 });
+    };
+    function shot(p, a2, bad, speed, d, col, who = p.id) {
+      const q = { id: ++f.serial, x: p.x, y: p.y, vx: Math.cos(a2) * speed, vy: Math.sin(a2) * speed, bad, d, col, ttl: bad ? 4 : 1.7, wave: p.wave, kind: p.kind, who };
+      f.shots.push(q);
+      return q;
+    }
+    function hit(e, d, p, bypass = false) {
+      if (e.hp <= 0 || e.guard > f.time) return;
+      d *= p.power * (e.mark > f.time ? 2 : 1);
+      if (e.shield > 0 && !bypass) {
+        const absorbed = Math.min(e.shield, d);
+        e.shield -= absorbed;
+        d -= absorbed;
+      }
+      if (e.kind === 3 && e.phase < 3) {
+        const gate = e.max * (e.phase === 1 ? 0.66 : 0.33);
+        if (e.hp - d <= gate) {
+          d = e.hp - gate;
+          e.phase++;
+          e.cd = 0.04;
+          e.guard = f.time + 0.85;
+          e.warn = null;
+          ring(e, "#ffe292", 105);
+          f.banner = "守門者 · " + (e.phase === 2 ? "召喚裂隙" : "旋轉星幕");
+          f.bannerEnd = f.time + 1.3;
+          if (e.phase === 2) for (let n = 0; n < 4; n++) {
+            f.waves.set(e.wave, f.waves.get(e.wave) + 1);
+            f.pending.push({ wave: e.wave, g: gateFrom(f, state.rand), due: f.pace + 1, kind: n % 2 ? 4 : 0 });
+          }
+        }
+      }
+      if (p.hunt > f.time) p.hp = Math.min(p.max, p.hp + Math.min(e.hp, d) * 0.035);
+      e.hp -= d;
+      e.flash = 0.12;
+      state.number20(e.x, e.y - e.r, Math.round(d), d >= 75 || e.mark > f.time ? "#ffbc52" : "#fff5ce");
+      if (e.hp > 0) return;
+      p.kills++;
+      f.teamKills++;
+      defeated(f, e);
+      if (e.kind === 3) {
+        f.bosses++;
+        f.banner = e.wave % 10 ? "守門者擊破　碎片 +1" : "十波星爆　清彈 · 壓制全場";
+        f.bannerEnd = f.time + 1.5;
+        for (const a2 of team) a2.hp = Math.min(a2.max, a2.hp + 30);
+        if (e.wave % 10 === 0) {
+          f.sweep = p.id;
+          for (const b of f.shots) if (b.bad) b.ttl = 0;
+        }
+        state.tone(210, 810, 0.11, 0.48);
+      }
+      if (e.kind === 6) f.chests++;
+      if (e.affix === 4) f.zones.push({ x: e.x, y: e.y, end: f.time + 1.3, kind: 7, wave: e.wave });
+      const value = e.kind === 6 ? 240 : e.kind === 3 ? 350 : e.kind === 2 ? 80 : 40;
+      for (const a2 of team) {
+        a2.xp++;
+        gain(a2, value);
+      }
+      ring(e, "#ffe294", e.kind === 3 ? 158 : 32);
+      const u = state.rand();
+      if (u < (e.mod === "血月" ? 0.6 : 0.3) || e.kind === 3) f.drops.push({ x: e.x, y: e.y, heal: u < 0.06 || e.kind === 3, until: f.time + 12 });
+    }
+    function hurt(p, d, e) {
+      if (state.dev || p.inv > 0 || p.hp <= 0) return;
+      if (p.counter > f.time) {
+        const radius = context(p).rank21(20) === 5 ? 224 : 160;
+        ring(p, "#ffeabe", radius);
+        for (const v of f.en) if (dist(p, v) < radius) hit(v, 110, p);
+        if (radius > 160) p.hp = Math.min(p.max, p.hp + 8);
+        p.inv = 0.4;
+        return;
+      }
+      d = Math.ceil(d * (1 + 0.023 * (e.wave - 1)) * (p.protected ? 0.3 : 1) * (p.job === 3 ? 0.85 : 1));
+      p.lastHit = names[e.kind] || "隕石";
+      p.hp = Math.max(0, p.hp - d);
+      p.inv = 0.58;
+      p.flash = f.time + 0.5;
+      state.number20(p.x, p.y - 32, p.lastHit + " −" + d, "#ff8870");
+      state.tone(150, 48, 0.08, 0.17, 0, "triangle");
+      ring(p, "#ff7765", 61);
+      if (!p.hp && p.revive === 1) {
+        p.hp = Math.ceil(p.max * 0.5);
+        p.inv = 2;
+        p.revive = 2;
+        ring(p, "#86ffe0", 95);
+      }
+    }
+    const walls = [], decoys = [];
+    for (const p of players) {
+      const s = context(p);
+      p.time = f.time;
+      p.speed = f.speed;
+      p.festival = f.festival;
+      p.mapId = f.mapId;
+      p.inv -= dt;
+      p.power = (1 + s.meta.up[0] * 0.03) * (1 + (s.boost[s.meta.pet] || 0) / 100) * (1 + p.atkUp * 0.09);
+      if (!p.hp) {
+        if (team.some((a2) => dist(a2, p) < 77)) p.rescue += dt;
+        else p.rescue = 0;
+        if (p.rescue >= 1.5) {
+          p.hp = Math.ceil(p.max * 0.5);
+          p.inv = 2;
+          p.rescue = 0;
+          ring(p, "#8fffe4", 94);
+        }
+        continue;
+      }
+      p.regen += dt * 6;
+      if (p.regen >= 1) {
+        gain(p, Math.floor(p.regen));
+        p.regen %= 1;
+      }
+      const [vx, vy] = s.motion(dt), speed = (165 + 18 * p.levels[4]) * (p.haste > f.time ? 1.5 : 1);
+      p.x += vx * speed * dt;
+      p.y += vy * speed * dt;
+      contain(p);
+      for (const j of s.held21) if (p.channels[j] <= f.time) s.cast20(j);
+      if (p.pulse) {
+        p.pulse = false;
+        ring(p, "#72ffee", 360);
+        for (const b of f.shots) if (b.bad) b.ttl = 0;
+        for (const e of f.en) if (dist(e, p) < 360) hit(e, 110, p);
+      }
+      if (p !== f) for (const k of ["shots", "en", "rays", "visuals"]) p[k] = f[k];
+      fieldSkills(s, p, dt, (e, d) => hit(e, d, p), ring, (o, a2, b, v, d, c) => shot(o, a2, b, v, d, c, p.id), team);
+      if (p !== f) for (const k of ["shots", "en", "rays", "visuals"]) delete p[k];
+      contain(p);
+      walls.push(...p.walls);
+      if (p.decoy) decoys.push(p.decoy);
+      if (p !== f) {
+        delete p.walls;
+        delete p.decoy;
+      }
+      const target = p.auto && !s.aim && f.en.length ? closest(p, f.en) : null;
+      p.target = target && dist(p, target) < 465 ? target : null;
+      if ((p.fire -= dt) <= 0 && (s.aim || p.target)) {
+        const a2 = s.aim?.angle ?? Math.atan2(target.y - p.y, target.x - p.x);
+        p.harmony = s.rank21(4) === 5 && s.W.kit.includes(4);
+        p.angle = a2;
+        p.fired = f.time;
+        fire(p, a2, shot);
+        s.tone(620 - p.job * 86, 310, 0.014, 0.09);
+      }
+    }
+    f.walls = walls;
+    if (f.gridSize !== walls.length || f.gridLast !== walls[walls.length - 1]) {
+      f.grid = null;
+      f.gridSize = walls.length;
+      f.gridLast = walls[walls.length - 1];
+    }
+    for (const p of team) p.protected = walls.some((o) => o.i === 26 && o.hp > 0 && dist(p, o) < o.r);
+    for (const e of f.en) {
+      if (e.hp <= 0) continue;
+      const p = closest(e, team), d = dist(p, e), k = e.kind;
+      e.flash -= dt;
+      if (e.freeze > f.time && k !== 3) continue;
+      const lure = decoys.find((o) => dist(e, o) < 270) || p;
+      const a2 = Math.atan2(lure.y - e.y, lure.x - e.x);
+      let speed = ([62, 78, 44, 63, 103, 88, 71][k] + Math.min(98, e.wave * 1.4)) * (team.some((a3) => a3.slow > f.time) ? 0.46 : 1);
+      if (e.mod === "狂暴" || e.affix === 1) speed *= 1.25;
+      if (e.affix === 3) e.hp = Math.min(e.max, e.hp + dt * 0.025 * e.max);
+      if (e.chilled > f.time) speed *= 0.52;
+      if (k === 6) speed *= e.cd < -4 ? 0.75 : -0.68;
+      e.cd -= dt;
+      if (e.warn) {
+        speed = 0;
+        if (f.time >= e.warn.end) {
+          const angle = e.warn.angle;
+          e.warn = null;
+          if (k === 4) {
+            e.charge = f.time + 0.39;
+            e.angle = angle;
+            e.cd = 3;
+          }
+          if (k === 5) {
+            for (const q of team) if (dist(e, q) < 82) hurt(q, 24, e);
+            if (e.hp <= 0) continue;
+            ring(e, "#ff6d54", 82);
+            e.hp = 0;
+            defeated(f, e);
+            continue;
+          }
+          if (k === 1 || k === 3) {
+            const count = k === 1 ? 1 : 8 + 4 * e.phase;
+            for (let j = 0; j < count; j++) {
+              if (k === 3 && (j === 2 || j === 3 || j === 4)) continue;
+              shot(e, angle + j * state.tau / count, true, k === 1 ? 146 : 135 + e.phase * 14, k === 1 ? 8 : 13, "#ff7252");
+            }
+            e.cd = k === 1 ? 2.7 : 2.35 - e.phase * 0.4;
+          }
+        }
+      } else if (e.charge > f.time) speed = 585;
+      else if (k === 1 && d < 270 || k === 3 || k === 4 && d < 285 || k === 5 && d < 68) {
+        if (k === 1 || k === 3 && d < 155) speed = 0;
+        if (e.cd <= 0) e.warn = { angle: k === 3 && e.phase === 3 ? f.time * 1.6 : a2, end: f.time + (k === 5 ? 0.9 : k === 1 ? 0.48 : 0.75) };
+      }
+      const direction = e.charge > f.time ? e.angle : a2;
+      e.x += Math.cos(direction) * dt * speed;
+      e.y += Math.sin(direction) * dt * speed;
+      contain(e, e.r, true);
+      if (walls.length) {
+        for (const o of nearby(f, e)) if (o.hp > 0 && dist(o, e) < e.r + 15) {
+          o.hp -= dt * (k === 3 ? 110 : k === 2 ? 68 : 18 + e.wave * 0.65);
+          if (o.i === 23 || o.i === 33) {
+            const a3 = Math.atan2(e.y - o.y, e.x - o.x);
+            e.x = o.x + Math.cos(a3) * (e.r + 15);
+            e.y = o.y + Math.sin(a3) * (e.r + 15);
+            contain(e, e.r);
+            if (e.charge > f.time) {
+              o.hp -= 60;
+              e.charge = 0;
+            }
+          }
+          break;
+        }
+      }
+      if (k !== 5 && k !== 6 && dist(p, e) < e.r + 13) hurt(p, k === 3 ? 19 : k === 2 ? 14 : e.charge > f.time ? 17 : 9, e);
+    }
+    if (f.wave >= 7 && f.wave % 5 === 2 && !(f.meteor > f.time)) {
+      f.meteor = f.time + 5;
+      for (const a2 of team) f.zones.push({ x: a2.x, y: a2.y, end: f.time + 1.65, kind: 7, wave: f.wave });
+    }
+    for (const z of f.zones) if (z.end <= f.time) {
+      for (const a2 of team) if (dist(z, a2) < 86) hurt(a2, 22, z);
+      ring(z, "#ff673c", 86);
+    }
+    f.zones = f.zones.filter((z) => z.end > f.time);
+    for (const q of f.shots) {
+      if (q.ttl <= 0) continue;
+      q.x += q.vx * dt;
+      q.y += q.vy * dt;
+      q.ttl -= dt;
+      if (Math.abs(q.x) > X || Math.abs(q.y) > Y) {
+        q.ttl = 0;
+        continue;
+      }
+      if (q.bad) {
+        for (const a2 of team) if (dist(q, a2) < 17) {
+          hurt(a2, q.d, q);
+          q.ttl = 0;
+          break;
+        }
+      } else {
+        const a2 = players.find((p) => p.id === q.who) || team[0];
+        for (const e of f.en) if (e.hp > 0 && Math.abs(q.x - e.x) < e.r + 5 && dist(q, e) < e.r + 5) {
+          impact(q, e, f, (v, d, bypass) => hit(v, d, a2, bypass), ring);
+          if (q.ttl <= 0) break;
+        }
+      }
+    }
+    if (f.sweep) {
+      const p = players.find((a2) => a2.id === f.sweep) || team[0];
+      f.sweep = null;
+      for (const e of f.en) if (e.kind !== 3) hit(e, e.max * 2, p, true);
+    }
+    for (const item of f.drops) {
+      const p = team.find((a2) => a2.hp > 0 && dist(item, a2) < 47 && (!item.heal || a2.hp < a2.max));
+      if (!p) continue;
+      if (item.heal) p.hp = Math.min(p.max, p.hp + Math.ceil(p.max * 0.12));
+      const msg = item.heal ? "♥ +12%" : "◆ +" + gain(p, 35);
+      state.number20(item.x, item.y, msg, item.heal ? "#8affad" : "#65ffec");
+      item.until = 0;
+    }
+    f.drops = f.drops.filter((p) => p.until > f.time);
+    f.en = f.en.filter((e) => e.hp > 0);
+    f.shots = f.shots.filter((b) => b.ttl > 0);
+    f.fx = f.fx.filter((a2) => (a2.life -= dt) > 0);
+    for (const p of team) while (p.hp > 0 && p.xp >= 5 + p.l * 2) upgrade(state, p);
+  }
+  function nearby(f, e) {
+    if (!f.grid) {
+      f.grid = /* @__PURE__ */ new Map();
+      for (const o of f.walls) {
+        for (let x = Math.floor((o.x - 46) / 80); x <= Math.floor((o.x + 46) / 80); x++)
+          for (let y = Math.floor((o.y - 46) / 80); y <= Math.floor((o.y + 46) / 80); y++) {
+            const cell = x * 100 + y;
+            if (!f.grid.has(cell)) f.grid.set(cell, []);
+            f.grid.get(cell).push(o);
+          }
+      }
+    }
+    return f.grid.get(Math.floor(e.x / 80) * 100 + Math.floor(e.y / 80)) || [];
+  }
+  function upgrade(state, f) {
+    f.xp -= 5 + f.l * 2;
+    f.l++;
+    if (f.l <= 20) f.max += 3;
+    f.hp = Math.min(f.max, f.hp + 10);
+    if ([4, 9, 15].includes(f.l)) f.levels[1]++;
+    if (f.l === 6 || f.l === 13) f.levels[4]++;
+    state.number20(f.x, f.y - 57, "Lv." + f.l + " ↑", "#ffdf90");
+    state.tone(440, 1100, 0.06, 0.25);
+  }
+  function fieldSkills(state, f, dt, hit, ring, shot, team) {
+    const t = f.time;
+    const heal = (n) => {
+      f.hp = Math.min(f.max, f.hp + n);
+      state.number20(f.x, f.y - 42, "+" + n, "#74ffca");
+    };
+    const attack = (p, r, d, freeze = 0) => {
+      for (const e of f.en) if (e.hp > 0 && state.dist(p, e) < r) {
+        hit(e, d);
+        if (freeze) e.freeze = t + freeze;
+      }
+    };
+    const ray = (a2, b, col) => f.rays.push({ a: { x: a2.x, y: a2.y }, b: { x: b.x, y: b.y }, col, life: 0.17 });
+    while (state.castQ.length) {
+      const i = state.castQ.shift(), [name, , col] = state.powers[i];
+      const enemies = f.en.filter((e) => e.hp > 0).sort((a2, b) => state.dist(f, a2) - state.dist(f, b)), q = enemies[0];
+      const angle = state.aim?.angle ?? (q ? Math.atan2(q.y - f.y, q.x - f.x) : Math.atan2(state.faceDir[1], state.faceDir[0]));
+      const [x, y] = [Math.cos(angle), Math.sin(angle)];
+      const max = state.rank21(i) === 5;
+      if (deployables[i] || t > (f.lastLabel || 0)) {
+        state.number20(f.x, f.y - 38, name, col);
+        f.lastLabel = t + 1;
+      }
+      const station = (life2, r, mobile = false) => {
+        const hp = (i === 26 ? 680 : i === 23 ? 270 : 170) * (f.job === 2 ? 1.5 : 1);
+        const permanent = [26, 31, 23].includes(i);
+        const obj = { x: f.x, y: f.y, i, col, r, hp, maxHp: hp, max, until: permanent ? 1e12 : t + life2, cd: 0, seq: 0, mobile, life: life2 };
+        if (mobile) f.devices = f.devices.filter((v) => v.i !== i);
+        f.devices.push(obj);
+        ring(f, col, r);
+      };
+      if (i < 11) {
+        const centers = i === 5 ? enemies.slice(0, max ? 5 : 3) : i === 8 && q ? [q] : [f];
+        for (const p of centers) f.visuals.push({ i, x: p.x, y: p.y, sx: f.x, sy: f.y, age: 0, radius: [2, 3].includes(i) ? 156 : i === 8 ? 112 : 52 });
+        if (i === 0) {
+          f.slow = t + 4;
+          if (max) for (const e of enemies) e.freeze = t + 1;
+        }
+        if (i === 1) {
+          ring(f, col, 80);
+          f.fire = 0;
+          attack(f, 130, 95);
+          if (max) {
+            heal(30);
+            state.cool = 0;
+          }
+        }
+        if (i === 2 || i === 3) {
+          ring(f, col, 175);
+          for (const e of enemies) if (state.dist(e, f) < 175) {
+            if (i === 2) {
+              let d = state.dist(e, f) || 1;
+              e.x += 72 * (e.x - f.x) / d;
+              e.y += 72 * (e.y - f.y) / d;
+              hit(e, 55);
+            } else e.freeze = t + 3;
+          }
+        }
+        if (max && i === 2) attack(f, 245, 28);
+        if (max && i === 3) attack(f, 175, 60);
+        if (i === 4) f.song = t + 6;
+        if (i === 5) for (const e of enemies.slice(0, max ? 5 : 3)) {
+          ring(e, col, 42);
+          hit(e, 31);
+        }
+        if (i === 6) {
+          f.inv = 3;
+          if (max) {
+            for (const b of f.shots) if (b.bad && state.dist(b, f) < 110) {
+              b.bad = false;
+              b.vx *= -1;
+              b.vy *= -1;
+              b.d = 65;
+            }
+          }
+        }
+        if (i === 7) f.haste = t + 5;
+        if (i === 8) {
+          const p = q || f;
+          ring(p, col, 128);
+          attack(p, 128, 160);
+          if (max) for (const e of enemies.slice(1, 3)) {
+            ring(e, col, 80);
+            attack(e, 80, 75);
+          }
+        }
+        if (i === 9) for (const e of enemies) {
+          if (max) hit(e, 26);
+          e.mark = t + 5;
+        }
+        if (i === 10) {
+          heal(max ? 40 : 25);
+          for (const p of team) if (p !== f && p.hp > 0 && state.dist(f, p) < 200) p.hp = Math.min(p.max, p.hp + 25);
+          if (max) {
+            for (const b of f.shots) if (b.bad && state.dist(f, b) < 145) b.ttl = 0;
+          }
+        }
+      }
+      if (i === 11) enemies.slice(0, max ? 4 : 2).forEach((e, j) => {
+        ray(j ? enemies[j - 1] : f, e, col);
+        hit(e, 26);
+      });
+      if (i === 12) {
+        heal(max ? 10 : 5);
+        ring(f, col, max ? 145 : 93);
+        attack(f, max ? 145 : 93, 27);
+      }
+      if (i === 13) for (let offset of max ? [-0.28, 0, 0.28] : [0]) {
+        const x2 = Math.cos(angle + offset), y2 = Math.sin(angle + offset);
+        ray(f, { x: f.x + 410 * x2, y: f.y + 410 * y2 }, col);
+        for (let e of enemies) {
+          let u = e.x - f.x, v = e.y - f.y;
+          if (u * x2 + v * y2 > 0 && state.dist(e, f) < 410 && Math.abs(u * y2 - v * x2) < e.r + 12) {
+            hit(e, 52);
+            e.freeze = t + 0.65;
+          }
+        }
+      }
+      if (i === 14) {
+        f.beat = (f.beat + 1) % (max ? 2 : 4);
+        shot(f, angle, false, 655, f.beat ? 24 : 95, f.beat ? col : "#fff6a9");
+        if (!f.beat) ring(f, col, 66);
+      }
+      if (i === 15) for (const e of enemies.slice(0, 2)) {
+        e.freeze = t + 1.25;
+        ring(e, col, 44);
+        hit(e, 51);
+        if (max) attack(e, 79, 40);
+      }
+      if (i === 16) for (let j = max ? -2 : -1; j <= (max ? 2 : 1); j++) shot(f, angle + 0.21 * j, false, 520, 18, col);
+      if (i === 17) station(1.65, 88, true);
+      if (i === 18) station(4, 126);
+      if (i === 19) station(6, 103);
+      if (i === 20) {
+        f.counter = t + 2;
+        ring(f, col, 72);
+      }
+      if (i === 21) station(5, 142);
+      if (i === 22) {
+        let n = 0;
+        for (let b of f.shots) if (b.bad && b.ttl > 0 && state.dist(f, b) < 208) {
+          b.ttl = 0;
+          n++;
+        }
+        gain(f, n * (max ? 30 : 15));
+        ring(f, col, 208);
+        if (n) state.number20(f.x, f.y - 46, "+" + (max ? 30 : 15) * n, col);
+      }
+      if (i === 23) station(5, 82);
+      if (i === 24) {
+        if (max) {
+          attack(f, 116, 86);
+          ring(f, col, 116);
+        }
+        const a2 = state.aim?.angle ?? Math.atan2(state.faceDir[1], state.faceDir[0]);
+        f.x += Math.cos(a2) * 124;
+        f.y += Math.sin(a2) * 124;
+        contain(f);
+        f.inv = Math.max(f.inv, 0.56);
+        ring(f, col, 116);
+        attack(f, 116, 115);
+      }
+      if (i === 25) station(1.39, 173, true);
+      if (i === 26) station(9, 108);
+      if (i === 27) station(1.44, 95, true);
+      if (i === 28) station(2.66, 54, true);
+      if (i === 29) {
+        station(6, max ? 245 : 205, true);
+        if (max) f.slow = t + 6;
+      }
+      if (i === 30) {
+        if (max) f.song = t + 7;
+        f.hunt = t + 7;
+        f.haste = t + 7;
+        ring(f, col, 94);
+      }
+      if (i === 31) station(9, 260);
+      if (i === 32) {
+        if (max) {
+          attack(f, 385, 70);
+          ring(f, col, 385);
+          for (const b of f.shots) if (b.bad && state.dist(f, b) < 385) b.ttl = 0;
+        }
+        ring(f, col, 290);
+        heal(45);
+        attack(f, 290, 140);
+        for (let e of enemies.slice(0, 10)) ring(e, state.powers[e.kind + 2][2], 55);
+      }
+    }
+    if (f.haste > t && state.rank21(7) === 5 && state.W.kit.includes(7) && t >= f.trail) {
+      attack(f, 82, 30);
+      ring(f, "#ffd58e", 82);
+      f.trail = t + 0.4;
+    }
+    f.protected = false;
+    f.decoy = null;
+    f.walls = [];
+    for (const o of f.devices) {
+      const { i, r, col, max } = o;
+      if (o.hp <= 0) continue;
+      if (!o.mobile) f.walls.push(o);
+      if (o.mobile) {
+        o.x = f.x;
+        o.y = f.y;
+      }
+      if (i === 18) {
+        f.decoy = o;
+        if (o.until <= t) {
+          ring(o, col, r);
+          attack(o, r, 155, max ? 2 : 0);
+          f.decoy = null;
+        }
+      }
+      if (i === 26) {
+        f.protected ||= state.dist(f, o) < r;
+        for (const b of f.shots) if (b.bad && b.ttl > 0 && state.dist(o, b) < r) {
+          b.ttl = 0;
+          o.hp -= b.d;
+          ring(b, col, 19);
+        }
+      }
+      if ((o.cd -= dt) > 0 || o.until <= t) continue;
+      o.cd = 0.5;
+      o.seq++;
+      if (i === 26) {
+        if (max) {
+          for (const p of team) if (p.hp > 0 && state.dist(p, o) < r) p.hp = Math.min(p.max, p.hp + 5);
+        }
+        o.cd = 1;
+      }
+      if (i === 17) {
+        if (max) attack(f, 142, 14);
+        attack(f, r, 20);
+        o.cd = 0.32;
+      }
+      if (i === 19) {
+        for (const p of team) if (p.hp > 0 && state.dist(p, o) < r) {
+          p.hp = Math.min(p.max, p.hp + 7);
+          if (max) gain(p, 10);
+        }
+        o.cd = 1;
+      }
+      if (i === 21 || i === 23 || i === 29) {
+        attack(o, r, i === 23 ? max ? 44 : 22 : 33, i === 21 ? 0 : i === 23 ? max ? 0.62 : 0.32 : 0.65);
+        if (i === 21 && max) {
+          for (const e of f.en) if (state.dist(o, e) < r) e.mark = t + 1;
+        }
+        ring(o, col, r);
+      }
+      if (i === 25 && o.seq <= 8) {
+        o.cd = 0.17;
+        attack(o, r, max && o.seq === 8 ? 126 : 42);
+        const a2 = t * 14;
+        ray({ x: o.x + r * Math.cos(a2), y: o.y + r * Math.sin(a2) }, { x: o.x - r * Math.cos(a2), y: o.y - r * Math.sin(a2) }, col);
+      }
+      if (i === 27 && o.seq <= (max ? 4 : 3)) {
+        o.cd = 0.36;
+        const d = o.seq * 91;
+        attack(o, d, 90);
+        ring(o, col, d);
+      }
+      if (i === 28 || i === 31) {
+        let first, second, one = i === 31 ? r : 520, two = one;
+        for (const e of f.en) if (e.hp > 0) {
+          const d = state.dist(o, e);
+          if (d < one) {
+            two = one;
+            second = first;
+            first = e;
+            one = d;
+          } else if (d < two) {
+            two = d;
+            second = e;
+          }
+        }
+        o.cd = i === 31 ? 0.54 : 0.15;
+        if (i === 28 && o.seq > 9) continue;
+        if (first) {
+          o.angles = [];
+          for (const e of max ? [first, second || first] : [first]) {
+            const a2 = Math.atan2(e.y - o.y, e.x - o.x), side = max ? o.angles.length ? 6 : -6 : 0;
+            o.angles.push(a2);
+            ray({ x: o.x - Math.sin(a2) * side, y: o.y + Math.cos(a2) * side - 10 }, e, col);
+            hit(e, i === 31 ? 27 : 57);
+            ring(e, col, 20);
+          }
+        }
+      }
+    }
+    f.devices = f.devices.filter((o) => o.until > t && o.hp > 0);
+    if (state.meta.pet >= 0) {
+      const k = state.meta.pet, evo = state.W.evo[k], p = f.pet;
+      p.x = f.x + Math.cos(t * 2) * 39;
+      p.y = f.y - 30 + Math.sin(t * 4) * 10;
+      if ((p.cd -= dt) <= 0) {
+        const q = f.en.filter((e) => e.hp > 0 && state.dist(p, e) < 280).sort((a2, b) => state.dist(p, a2) - state.dist(p, b))[0];
+        if (q) {
+          p.cd = 1.65 - evo * 0.12;
+          ray(p, q, state.petColors[k]);
+          hit(q, 16 + state.boost[k] + evo * 3);
+          p.ticks++;
+          if (p.ticks % 4 === 0) {
+            if (k === 1 || k === 5) heal(9);
+            else if (k === 2 || k === 6) q.freeze = t + 1.8;
+            else if (k === 3 || k === 4) {
+              gain(f, 55);
+              state.number20(p.x, p.y, "+55", "#78ffdc");
+            } else {
+              attack(q, 78, 38);
+              ring(q, state.petColors[k], 78);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // src/loadui.js
+  function select24(state) {
+    const w = state.W;
+    if (!Number.isInteger(w.job24) || !weapons[w.job24]) w.job24 = 0;
+    if (!Number.isInteger(w.map24) || !maps[w.map24]) w.map24 = 0;
+    const showMap = !state.party || state.owner();
+    return '<div class="choice24">' + weapons.map((a2, j) => '<button type="button" data-job="' + j + '" style="--class24:' + a2.col + '"><strong>' + a2.icon + " " + a2.job + "</strong><small>" + a2.names[0] + " → " + a2.names[3] + "</small></button>").join("") + '</div><div id="trait24"></div>' + (showMap ? '<div class="choice24 maps">' + maps.map((a2, j) => '<button type="button" data-map="' + j + '">' + a2 + "</button>").join("") + "</div>" : "");
+  }
+  function bind24(s) {
+    const w = s.W;
+    function update2() {
+      const a2 = weapons[w.job24];
+      s.$("trait24").textContent = a2.hint + "　｜　" + a2.traits.join(" → ");
+      for (const k of ["job", "map"]) for (const b of document.querySelectorAll("[data-" + k + "]")) {
+        b.setAttribute("aria-pressed", String(+b.dataset[k] === w[k + "24"]));
+        b.onclick = () => {
+          if (s.party && !s.owner() && s.self()?.ready) {
+            s.$("copyMsg").textContent = "請先取消準備再改武器";
+            return;
+          }
+          w[k + "24"] = +b.dataset[k];
+          update2();
+          s.persist();
+          s.reconnect();
+        };
+      }
+    }
+    update2();
+  }
+
   // src/arena.js
   function createArena(s) {
-    let map;
-    function backdrop() {
+    let map, which;
+    function backdrop(id) {
       const tile2 = document.createElement("canvas");
       tile2.width = 2 * X + 144;
       tile2.height = 2 * Y + 144;
@@ -3110,7 +4041,7 @@ html,body{overscroll-behavior-y:contain}
         }
         c.restore();
       }
-      for (const { x, y } of rocks) {
+      for (const { x, y } of terrain(id)) {
         s.dot(c, x, y + 10, 27, "#08172999", 14);
         for (const [dx, dy, h] of [[-20, 7, 25], [7, 8, 31], [-8, 1, 48]]) {
           b(x + dx - 2, y + dy - h, 19, h + 7, "#102032");
@@ -3122,6 +4053,7 @@ html,body{overscroll-behavior-y:contain}
           b(x + dx - 2, y + dy - 5, 8, 7, "#488065");
         }
       }
+      if (id) b(-X, -Y, 2 * X, 2 * Y, id === 1 ? "#ea762b1c" : "#8a89ff2d");
       return tile2;
     }
     return function draw(f, dt, t, objects, familiar) {
@@ -3141,17 +4073,21 @@ html,body{overscroll-behavior-y:contain}
       c.scale(zoom, zoom);
       c.translate(-f.x, -f.y);
       if (Math.abs(f.x) + s.w / zoom / 2 > X || Math.abs(f.y) + s.h / zoom / 2 > Y) {
-        for (let j = 0; j < 500; j++) {
+        for (let j = 0; j < (s.eco ? 65 : 300); j++) {
           const x = j * 419 % 2203 - 1101, y = j * 127 % 1657 - 828;
           if (Math.abs(x) > X + 34 || Math.abs(y) > Y + 34)
             s.box(c, x, y, j % 3 + 1, j % 3 + 1, j % 7 ? "#284461" : "#778dad");
         }
       }
-      map ??= backdrop();
+      if (!map || which !== f.mapId) {
+        which = f.mapId;
+        map = backdrop(which);
+      }
+      ;
       c.drawImage(map, -X - 72, -Y - 72);
-      const pending = new Set(f.pending.map((p) => p.g));
+      const pending = new Set(f.pending.map((p) => p.g.x + "," + p.g.y));
       for (const g of gates) {
-        const active = pending.has(g), col = active ? "#ff764e" : "#9c6289";
+        const active = pending.has(g.x + "," + g.y), col = active ? "#ff764e" : "#9c6289";
         s.dot(c, g.x, g.y, 29, "#0a172be0", 21);
         c.save();
         c.translate(g.x, g.y);
@@ -3215,6 +4151,7 @@ html,body{overscroll-behavior-y:contain}
         }
         if (e.kind === 4) for (const j of [-1, 1]) line([[e.x + j * 5, e.y - 12], [e.x + j * 15, e.y - 24], [e.x + j * 11, e.y - 10]], "#ffe9ae", 3);
         if (e.kind === 5) circle(e.x, e.y, 17, "#ffdb83", 2);
+        if (e.affix) circle(e.x, e.y, e.r + 3, ["", "#ff725c", e.shield ? "#83cdfb" : "#8ab8a850", "#80f092", "#d587ff"][e.affix], 2);
         if (e.guard > f.time) circle(e.x, e.y, 40, "#76ffff", 4);
         if (e.hp < e.max) s.meter(e.x - e.r, e.y - e.r - 13, 2 * e.r, e.hp / e.max, e.mark > f.time ? "#ffe07f" : "#ff6468");
         if (e.freeze > f.time) line([[e.x - 15, e.y - 10], [e.x + 16, e.y + 9], [e.x - 12, e.y + 13], [e.x + 14, e.y - 15]], "#adf8ff", 2);
@@ -3240,18 +4177,59 @@ html,body{overscroll-behavior-y:contain}
       }
       s.glow(c, f.x, f.y, 45, f.flash > f.time ? "#ff7054" : "#6ce8ee");
       if (f.flash > f.time && Math.floor(f.time * 12) % 2) c.globalAlpha = 0.48;
+      const weapon = (p) => {
+        if (!p.hp) return;
+        const color = ["#89eeff", "#8affae", "#ffbe5e", "#dda9ff"][p.job], len = 20 + 3 * p.tier;
+        c.save();
+        c.translate(p.x, p.y - 5);
+        c.rotate(p.angle ?? -0.6);
+        s.box(c, 6, -3, len, 7, "#111934");
+        s.box(c, 7, -2, len - 1, 4, color);
+        if (p.job === 1) line([[12, -14], [21, 0], [12, 14]], color, 3);
+        else if (p.job === 2) s.box(c, 10, -5, len - 4, 11, "#b27643");
+        else {
+          dot(6 + len, 0, 4 + p.tier, color);
+          dot(6 + len, 0, 2, "white");
+        }
+        if (p.tier === 3) circle(6 + len, 0, 10, "#ffe89b", 1.5);
+        if (p.fired > f.time - 0.11) dot(len + 12, 0, 5, "#fffed1");
+        c.restore();
+      };
+      for (const p of f.peers || []) {
+        const col = p.hp ? s.meColors[p.id] : "#ff996e";
+        if (!p.hp) circle(p.x, p.y, 75, col, 3, Math.max(0.01, p.rescue / 1.5) * s.tau);
+        s.sprite(c, p.x, p.y, p.skin, 2, t, p.tx != null && Math.abs(p.x - p.tx) + Math.abs(p.y - p.ty) > 2, p.direction[0] < 0);
+        s.meter(p.x - 18, p.y - 32, 36, p.hp / p.max, col);
+        c.save();
+        c.font = "bold 14px system-ui";
+        c.textAlign = "center";
+        c.fillStyle = col;
+        c.fillText("P" + p.id + (p.hp ? "" : " · 靠近救援"), p.x, p.y - 40);
+        c.restore();
+        weapon(p);
+      }
       s.actor(f.x, f.y, 1, t);
       c.globalAlpha = 1;
+      weapon(f);
+      if (!f.hp) circle(f.x, f.y, 31, "#8fffc3", 4, Math.max(0.01, f.rescue / 1.5) * s.tau);
       if (s.meta.pet >= 0) familiar(f, t);
       s.numbers20(dt);
       c.restore();
+      if (!s.eco && f.flash > f.time) {
+        c.save();
+        c.strokeStyle = "#ff5a4e88";
+        c.lineWidth = 16;
+        c.strokeRect(0, 0, s.w, s.h);
+        c.restore();
+      }
       s.drawStick();
       const sw = Math.min(132, s.w * 0.18, s.h * 0.225), sh = sw * Y / X, px = 11 + sw / 2, py = (s.w < 600 ? 92 : 59) + sh / 2;
       s.box(c, px - sw / 2 - 2, py - sh / 2 - 2, sw + 4, sh + 4, "#668791");
       s.box(c, px - sw / 2, py - sh / 2, sw, sh, "#0b1e30");
       const mark = (p, r, col) => dot(px + p.x * sw / (2 * X), py + p.y * sw / (2 * X), r, col);
-      for (const p of gates) mark(p, 2, pending.has(p) ? "#ffda8d" : "#634964");
+      for (const p of gates) mark(p, 2, pending.has(p.x + "," + p.y) ? "#ffda8d" : "#634964");
       for (const e of f.en) mark(e, e.kind === 3 ? 3 : 1.5, e.kind === 3 ? "#ffe984" : "#ff6570");
+      for (const p of f.peers || []) mark(p, 3, p.hp ? s.meColors[p.id] : "#ff7947");
       mark(f, 3, "#65ffe0");
       if (f.bannerEnd > f.time) {
         c.save();
@@ -3273,26 +4251,28 @@ html,body{overscroll-behavior-y:contain}
     function survival() {
       if (state.party) return state.roomMenu();
       state.panel(
-        "星墜原野 · 無盡生存",
-        '<div class="night23"><b>最高守住 ' + record2("bestWave") + " 波　·　單場 " + record2("maxKills") + " 擊破</b><p>每 30 秒一波，清空全場可提早迎戰。倒數結束後，殘敵會留在場上。每 5 波出現守門者。</p><p>避開紅色裂隙與攻擊預警。移動靠近藍晶回能、拾取紅心回血。預設自動瞄準，可切換手動。</p><p>" + (state.dev ? "開發者 · 無敵、無限能量、免費強化" : "從 0 ◆ 起步，擊殺、撿晶體與自然恢復都能充能") + "。按住 Q / E / R 連發，設施點按放置。每級生命上限 +15 並回復 30，或傷害 +9%，各最多 12 級，僅限本局。</p><small>累計守門者 " + record2("sentinels") + "　·　單場最高 Lv." + record2("fieldLevel") + "　·　" + (state.meta.pet >= 0 ? state.pets[state.meta.pet] + " 同行" : "未攜帶精靈") + "</small></div>",
-        [["進入原野" + (state.W.food ? "　便當 +40 HP" : ""), beginField], ["技能配置 · " + state.W.kit.map((i) => state.powers[i][0]).join(" / "), () => state.kit(0, survival)], ["返回", () => state.sheet.close()]]
+        "無盡生存　·　選擇武器",
+        '<div class="night23"><b>單人最高 ' + record2("bestWave") + " 波　·　單場 " + record2("maxKills") + " 擊破　·　合作最高 " + record2("teamWave") + " 波</b>" + select24(state) + "<p>① 走位避開紅圈　② 按住技能連發　③ 撿藍晶，用 ◆ 進化武器。</p><details><summary>波次、加速與補給</summary>清完提早進入下一波，30 秒到會疊怪。每 5 波守門者，每 10 波擊破後清彈、掃蕩雜兵。加速後每 12 秒一波，回能 +20%。強化只限本局，武器滿階後才可加傷。復生限一次，回復一半生命。" + (state.dev ? "開發者單人無敵、免費強化。" : "") + "</details></div>",
+        [["進入原野" + (state.W.food ? "　便當 +40 HP" : ""), () => beginField()], ["技能配置 · " + state.W.kit.map((i) => state.powers[i][0]).join(" / "), () => state.kit(0, survival)], ["返回", () => state.sheet.close()]]
       );
+      bind24(state);
     }
-    function beginField() {
-      if (state.fight || state.party) return;
+    function beginField(zone) {
+      const online2 = !!zone?.squad;
+      if (state.fight || !!state.party !== online2) return;
       state.mode20("fight");
       state.clearInput();
       state.cool = 0;
-      let hp = state.W.food ? 160 : 120;
-      if (state.W.food) state.W.food--;
+      let hp = !online2 && state.W.food ? 160 : 120;
+      if (hp === 160) state.W.food--;
       state.sheet.close();
       state.goal = state.act = null;
       state.team.hidden = true;
       state.folk.replaceChildren();
       state.$("clockTown").hidden = true;
-      state.$("rExit").textContent = "暫停";
+      state.$("rExit").textContent = online2 ? "選單" : "暫停";
       state.buttons([]);
-      const f = state.fight = { energy: 0, earned: 0, regen: 0, casts: 0, devices: [], rays: [], visuals: [], beat: 0, pet: { cd: 0, ticks: 0 }, x: 0, y: 0, hp, max: hp, l: 1, xp: 0, kills: 0, time: 0, fire: 0, inv: 0, levels: [0, 1, 0, 0, 0], en: [], shots: [], fx: [], wave: 0, cleared: 0, waves: /* @__PURE__ */ new Map(), pending: [], bosses: 0, chests: 0, drops: [], zones: [], hpUp: 0, atkUp: 0, speed: 1, auto: true, trail: 0, lastHit: "", channels: [0, 0, 0], buttons: {} };
+      const f = state.fight = { ...hero(weapons[state.W.job24] ? state.W.job24 : 0, hp), ...world(state.W.map24 || 0), online: online2, buttons: {}, pendingActs: [], ticket: 0, peers: [] };
       const tools = document.createElement("div");
       tools.id = "tools23";
       f.tools = tools;
@@ -3310,42 +4290,153 @@ html,body{overscroll-behavior-y:contain}
         tools.append(b);
         f.buttons[k] = b;
       }
-      ctl("speed", () => f.speed = f.speed === 1 ? 2.5 : 1);
+      ctl("speed", () => {
+        if (online2 && !state.owner()) return;
+        f.speed = f.speed === 1 ? 2.5 : 1;
+        state.say(f.speed > 1 ? "12 秒一波 · 回能 +20%" : "30 秒一波 · 標準回能");
+        state.reconnect();
+      });
       ctl("aim", () => {
         f.auto = !f.auto;
         state.aim = null;
-        state.say(f.auto ? "已開啟自動索敵" : "按住滑鼠左鍵或右側拖曳射擊");
+        state.say(f.auto ? "自動索敵" : "左鍵或右側拖曳射擊");
       });
-      for (let k of ["hpUp", "atkUp"]) ctl(k, () => {
-        if (improve(f, k, state.dev)) {
-          state.tone(480, 1120, 0.075, 0.24);
-          state.number20(f.x, f.y - 48, k === "hpUp" ? "生命 +15" : "傷害 +9%", "#ffdf90");
-        } else state.say(f[k] >= 12 ? "已達本局上限" : "能量不足，還差 " + (price(f, k) - f.energy) + " ◆");
+      const free = state.dev && !online2;
+      function shop(k) {
+        const cost = price(f, k);
+        if (!free && f.energy < cost) return state.say("還差 " + (cost - f.energy) + " ◆");
+        if (k === "aid" && f.hp >= f.max) return state.say("已滿血");
+        if (k === "wall" && f.devices.some((a2) => a2.i === 33 && state.dist(a2, f) < 33)) return state.say("離其他路障太近");
+        if (online2) {
+          if (f.hp && f.pendingActs.length < 8) {
+            f.pendingActs.push(k);
+            state.reconnect();
+          }
+          return;
+        }
+        if (!buy(f, k, free)) return state.say("已達上限或無法使用");
+        state.tone(480, 1120, 0.075, 0.24);
+        state.number20(f.x, f.y - 48, k === "weapon" ? weapons[f.job].names[f.tier] : labels[k], "#ffdf90");
+        if (k === "weapon") state.say(weapons[f.job].traits[f.tier]);
+      }
+      ctl("atkUp", () => shop(f.tier < 3 ? "weapon" : "atkUp"));
+      ctl("hpUp", () => shop("hpUp"));
+      ctl("wall", () => shop("wall"));
+      ctl("more", () => {
+        f.expanded = !f.expanded;
       });
-      schedule(f, state.rand);
+      for (const k of ["aid", "pulse", "revive"]) ctl(k, () => shop(k));
+      if (!online2) {
+        schedule(f, state.rand);
+        state.persist();
+      }
       refresh(f);
-      state.persist();
-      state.say(state.touch ? "左移動 · 右瞄準 · 按住技能連發" : "WASD 移動 · Shift 衝刺 · 按住技能連發");
+      state.say(online2 ? "靠近倒下的隊友 1.5 秒救援" : state.touch ? "左移動 · 右瞄準 · 長按連發" : "WASD 移動 · Shift 衝刺 · 按住技能連發");
     }
+    const labels = { hpUp: "生命 +15", atkUp: "傷害 +9%", wall: "路障", aid: "回復 35%", pulse: "清彈爆發", revive: "復生" };
     function refresh(f) {
       const put = (k, txt, on) => {
-        let b = f.buttons[k];
+        const b = f.buttons[k];
         if (b.textContent !== txt) b.textContent = txt;
         if (on != null) b.setAttribute("aria-pressed", String(on));
       };
-      put("speed", f.speed + "× 速", f.speed > 1);
+      put("speed", f.speed > 1 ? "2.5× ◆+20%" : "1× 波速", f.speed > 1);
+      f.buttons.speed.disabled = f.online && !state.owner();
       put("aim", f.auto ? "自動瞄準" : "手動瞄準", f.auto);
-      for (const k of ["hpUp", "atkUp"]) {
-        const cost = price(f, k), n = f[k], b = f.buttons[k], txt = k === "hpUp" ? "生命" : "傷害";
-        b.disabled = n >= 12;
-        b.classList.toggle("poor", !state.dev && f.energy < cost);
-        put(k, txt + " " + n + " ↑ " + (n >= 12 ? "MAX" : state.dev ? "免費" : "◆" + cost));
-        b.title = k === "hpUp" ? "本局生命上限 +15，回復 30" : "本局全部傷害 +9%";
+      put("more", f.expanded ? "收起 ▴" : "補給 ▾", !!f.expanded);
+      const w = weapons[f.job], free = state.dev && !f.online;
+      for (const id of ["atkUp", "hpUp", "wall", "aid", "pulse", "revive"]) {
+        const k = id === "atkUp" && f.tier < 3 ? "weapon" : id, cost = price(f, k), b = f.buttons[id], capped = !Number.isFinite(cost);
+        b.disabled = capped || !f.hp;
+        b.classList.toggle("poor", !free && f.energy < cost);
+        if (["aid", "pulse", "revive"].includes(k)) b.hidden = !f.expanded;
+        const label = k === "weapon" ? "↑ " + w.names[f.tier + 1] : labels[k];
+        put(id, label + (capped ? k === "revive" ? f.revive === 1 ? " 已備" : " 已用" : " MAX" : free ? " 免費" : " ◆" + cost));
+        b.title = k === "weapon" ? w.traits[f.tier + 1] : label;
+      }
+    }
+    function dispose() {
+      state.fight?.tools?.remove();
+      state.fight = null;
+      state.read20.textContent = "";
+      state.clearInput();
+    }
+    function receive(z) {
+      const f = state.fight, me = z.squad.find((p) => p.id === state.party.me);
+      if (!me || !f?.online) return;
+      if (f.batch && me.seq >= f.batch.seq) f.batch = null;
+      if (f.init && me.tier > f.tier) {
+        state.tone(390, 1e3, 0.1, 0.25);
+        state.say(weapons[me.job].traits[me.tier]);
+      }
+      if (f.init && f.wave !== z.wave) state.tone(290, 650, 0.07, 0.2);
+      if (f.init && me.kills > f.kills) state.tone(410, 720, 0.035, 0.09);
+      if (f.hp > me.hp) state.tone(150, 55, 0.07, 0.13);
+      const x = f.x, y = f.y, speed = f.speed, auto = f.auto, en = f.en, peers = f.peers, shots = f.shots;
+      Object.assign(f, z, me, { auto, speed: state.owner() ? speed : z.speed, waves: new Map(z.waves), peers: z.squad.filter((p) => p !== me), devices: z.squad.flatMap((p) => p.devices) });
+      if (f.init && me.hp && Math.hypot(x - me.x, y - me.y) < 64) {
+        f.x = x;
+        f.y = y;
+      }
+      f.init = true;
+      f.received = performance.now();
+      function blend(now, prev) {
+        const old = new Map(prev.map((p) => [p.id, p]));
+        for (const p of now) {
+          const o = old.get(p.id);
+          if (!o || state.dist(p, o) > 152) continue;
+          p.tx = p.x;
+          p.ty = p.y;
+          p.x = o.x;
+          p.y = o.y;
+        }
+      }
+      blend(f.peers, peers);
+      blend(f.en, en);
+      blend(f.shots, shots);
+    }
+    function field(dt, f, t) {
+      if (state.sheet.open || f !== state.fight || dt <= 0) return;
+      if (f.online) {
+        if (!f.init) return;
+        const [dx, dy] = state.motion(dt), speed = f.hp ? (165 + 18 * f.levels[4]) * (f.haste > f.time ? 1.5 : 1) : 0;
+        f.x += dx * dt * speed;
+        f.y += dy * dt * speed;
+        contain(f);
+        for (const arr of [f.en, f.peers, f.shots]) for (const p of arr) if (p.tx != null) {
+          const k = Math.min(1, dt * 16);
+          p.x += (p.tx - p.x) * k;
+          p.y += (p.ty - p.y) * k;
+        }
+      } else {
+        const n = Math.ceil(dt * 60);
+        for (let i = 0; i < n; i++) {
+          step(f, [f], dt / n, () => state);
+          if (!f.hp) return finishField(false);
+        }
+      }
+      drawArena(f, dt, f.online ? t : f.time * 1e3, objects21, familiar21);
+      if (!(f.nextUI > f.time)) {
+        f.nextUI = f.time + 0.09;
+        refresh(f);
+        state.skillsUI(0);
+        state.timers20(f);
+        const remain = Math.max(0, Math.ceil(((f.deadline ?? 30) - f.pace) / f.speed)), boss2 = f.en.find((e) => e.kind === 3);
+        const badge = state.$("arenaBadge");
+        badge.style.color = remain <= 5 ? "#ff9873" : "";
+        badge.textContent = "第 " + f.wave + " 波　剩 " + [...f.waves.values()].reduce((a2, b) => a2 + b, 0) + "　" + (remain <= 5 ? plan(f.wave + 1).label + " " : "下波 ") + remain + "s" + (boss2 ? " ♛ " + Math.ceil(boss2.hp / boss2.max * 100) + "%" : "");
+        const info = state.$("rInfo"), free = state.dev && !f.online;
+        info.style.setProperty("--life23", Math.ceil(f.hp / f.max * 100) + "%");
+        const html = "♥ " + (free ? "無敵" : Math.ceil(f.hp) + "/" + f.max) + "　" + (f.hp ? weapons[f.job].names[f.tier] : "等待救援") + "<small>◆ " + (free ? "∞" : f.energy) + " · Lv." + f.l + " · " + (f.online ? "隊" : "擊破 ") + f.teamKills + "</small>";
+        if (f.lastInfo !== html) {
+          info.innerHTML = html;
+          f.lastInfo = html;
+        }
       }
     }
     function pause() {
       const f = state.fight;
-      if (!f || state.sheet.open) return;
+      if (!f || f.online || state.sheet.open) return;
       state.clearInput();
       function menu() {
         const rewards = loot(f, true);
@@ -3360,7 +4451,7 @@ html,body{overscroll-behavior-y:contain}
     }
     function finishField(win, retreat = false) {
       const f = state.fight;
-      if (!f) return;
+      if (!f || f.online) return;
       state.clearInput();
       f.tools.remove();
       const { gold, ore, shards } = loot(f, retreat), w = state.W, high = f.cleared > record2("bestWave");
@@ -3377,567 +4468,6 @@ html,body{overscroll-behavior-y:contain}
       state.town();
       state.tone(250, 80, 0.09, 0.6);
       state.panel((retreat ? "撤離原野" : "星光熄滅") + (high ? " · 突破紀錄" : ""), '<div class="night23"><b>守住 ' + f.cleared + " 波　·　最高 " + w.bestWave + " 波</b><p>第 " + f.wave + " 波　Lv." + f.l + "　擊破 " + f.kills + "　守門者 " + f.bosses + "</p>" + (retreat ? "主動撤退" : "最後受擊 · " + f.lastHit) + "　◆ 累積 " + f.earned + "　施法 " + f.casts + " 次<p>◈ +" + gold + "　世界碎片 +" + shards + "　礦石 +" + ore + "</p></div>", [["回到小鎮", () => state.sheet.close()], ["再戰一次", survival]]);
-    }
-    function upgrade(f) {
-      f.xp -= 5 + f.l * 2;
-      f.l++;
-      if (f.l <= 20) f.max += 3;
-      f.hp = Math.min(f.max, f.hp + 10);
-      if ([4, 9, 15].includes(f.l)) f.levels[1]++;
-      if (f.l === 6 || f.l === 13) f.levels[4]++;
-      state.number20(f.x, f.y - 57, "Lv." + f.l + " ↑", "#ffdf90");
-      state.tone(440, 1100, 0.06, 0.25);
-    }
-    function field(dt, f, t) {
-      if (state.sheet.open || f !== state.fight || dt <= 0) return;
-      const elapsed = dt * f.speed, steps2 = Math.ceil(elapsed * 60);
-      for (let n = 0; n < steps2; n++) {
-        simulation(f, elapsed / steps2);
-        if (f.hp <= 0) return finishField(false);
-      }
-      state.skillsUI(0);
-      state.timers20(f);
-      drawArena(f, elapsed, f.time * 1e3, objects21, familiar21);
-      if (!(f.nextUI > f.time)) {
-        f.nextUI = f.time + 0.1;
-        refresh(f);
-        const remain = Math.max(0, Math.ceil(f.deadline - f.time)), boss2 = f.en.find((e) => e.kind === 3);
-        const next = plan(f.wave + 1);
-        state.$("arenaBadge").textContent = "第 " + f.wave + " 波　剩 " + [...f.waves.values()].reduce((a2, b) => a2 + b, 0) + "　" + (remain <= 5 ? next.label + " " : "下波 ") + remain + "s" + (boss2 ? " ｜♛ " + Math.ceil(boss2.hp / boss2.max * 100) + "%" : "");
-        state.$("rInfo").style.setProperty("--life23", Math.ceil(f.hp / f.max * 100) + "%");
-        state.$("rInfo").innerHTML = "♥ " + (state.dev ? "無敵" : Math.ceil(f.hp) + " / " + f.max) + "　Lv." + f.l + "　擊破 " + f.kills + "<small>◆ " + (state.dev ? "∞" : f.energy) + "　·　EXP " + f.xp + "/" + (5 + f.l * 2) + "</small>";
-      }
-    }
-    function gain(f, n) {
-      f.energy += n;
-      f.earned += n;
-    }
-    function nearby(f, e) {
-      if (!f.grid) {
-        f.grid = /* @__PURE__ */ new Map();
-        for (const o of f.walls) {
-          for (let x = Math.floor((o.x - 46) / 80); x <= Math.floor((o.x + 46) / 80); x++)
-            for (let y = Math.floor((o.y - 46) / 80); y <= Math.floor((o.y + 46) / 80); y++) {
-              const cell = x * 100 + y;
-              if (!f.grid.has(cell)) f.grid.set(cell, []);
-              f.grid.get(cell).push(o);
-            }
-        }
-      }
-      return f.grid.get(Math.floor(e.x / 80) * 100 + Math.floor(e.y / 80)) || [];
-    }
-    function simulation(f, dt) {
-      f.time += dt;
-      f.inv -= dt;
-      f.regen += dt * 6;
-      if (f.regen >= 1) {
-        gain(f, Math.floor(f.regen));
-        f.regen %= 1;
-      }
-      const [vx, vy] = state.motion(dt), speed = (165 + 18 * f.levels[4]) * (f.haste > f.time ? 1.5 : 1);
-      f.x += vx * speed * dt;
-      f.y += vy * speed * dt;
-      contain(f);
-      schedule(f, state.rand);
-      for (const j of state.held21) if (f.channels[j] <= f.time) state.cast20(j);
-      const power = (1 + state.meta.up[0] * 0.03) * (1 + (state.boost[state.meta.pet] || 0) / 100) * (1 + f.atkUp * 0.09);
-      const ring = (p, col, size) => {
-        if (f.fx.length < 75) f.fx.push({ x: p.x, y: p.y, col, size, life: 0.32 });
-      };
-      function hit(e, d) {
-        if (e.hp <= 0) return;
-        d *= power * (e.mark > f.time ? 2 : 1);
-        if (e.kind === 3 && e.guard > f.time) return;
-        if (e.kind === 3 && e.phase < 3) {
-          const gate = e.max * (e.phase === 1 ? 0.66 : 0.33);
-          if (e.hp - d <= gate) {
-            d = e.hp - gate;
-            e.phase++;
-            e.cd = 0.04;
-            e.guard = f.time + 0.85;
-            e.warn = null;
-            ring(e, "#ffe292", 105);
-            f.banner = "守門者 · " + (e.phase === 2 ? "召喚裂隙" : "旋轉星幕");
-            f.bannerEnd = f.time + 1.3;
-            if (e.phase === 2) for (let n = 0; n < 4; n++) {
-              f.waves.set(e.wave, f.waves.get(e.wave) + 1);
-              f.pending.push({ wave: e.wave, g: gateFrom(f, state.rand), due: f.time + 1, kind: n % 2 ? 4 : 0 });
-            }
-          }
-        }
-        if (f.hunt > f.time) f.hp = Math.min(f.max, f.hp + Math.min(e.hp, d) * 0.035);
-        e.hp -= d;
-        e.flash = 0.095;
-        state.number20(e.x, e.y - e.r, Math.round(d), e.mark > f.time ? "#ffc454" : "#fff5ce");
-        if (e.hp > 0) return;
-        f.xp++;
-        f.kills++;
-        defeated(f, e);
-        if (e.kind === 3) {
-          f.bosses++;
-          f.hp = Math.min(f.max, f.hp + 30);
-          f.banner = "守門者擊破　碎片 +1";
-          f.bannerEnd = f.time + 1.3;
-        }
-        if (e.kind === 6) f.chests++;
-        const value = e.kind === 6 ? 240 : e.kind === 3 ? 350 : e.kind === 2 ? 80 : 40;
-        gain(f, value);
-        ring(e, "#ffe294", e.kind === 3 ? 158 : 32);
-        const u = state.rand();
-        if (u < 0.3 || e.kind === 3) f.drops.push({ x: e.x, y: e.y, heal: u < 0.06 || e.kind === 3, until: f.time + 12 });
-      }
-      function hurt(d, e) {
-        if (state.dev || f.inv > 0 || f.hp <= 0) return;
-        if (f.counter > f.time) {
-          const radius = state.rank21(20) === 5 ? 224 : 160;
-          ring(f, "#ffeabe", radius);
-          for (const v of f.en) if (state.dist(f, v) < radius) hit(v, 110);
-          if (radius > 160) f.hp = Math.min(f.max, f.hp + 8);
-          f.inv = 0.4;
-          return;
-        }
-        d = Math.ceil(d * (1 + 0.023 * (e.wave - 1)) * (f.protected ? 0.3 : 1));
-        f.lastHit = names[e.kind] || "隕石";
-        f.hp -= d;
-        f.inv = 0.58;
-        f.flash = f.time + 0.5;
-        state.number20(f.x, f.y - 32, f.lastHit + " −" + d, "#ff8870");
-        state.tone(150, 48, 0.08, 0.17, 0, "triangle");
-        ring(f, "#ff7765", 61);
-      }
-      function shot(p, a2, bad, speed2, d, col) {
-        f.shots.push({ x: p.x, y: p.y, vx: Math.cos(a2) * speed2, vy: Math.sin(a2) * speed2, bad, d, col, ttl: bad ? 4 : 1.7, wave: p.wave, kind: p.kind });
-      }
-      fieldSkills(f, dt, hit, ring, shot);
-      contain(f);
-      if (f.gridSize !== f.walls.length || f.gridLast !== f.walls[f.walls.length - 1]) {
-        f.grid = null;
-        f.gridSize = f.walls.length;
-        f.gridLast = f.walls[f.walls.length - 1];
-      }
-      let target, nearest = Infinity;
-      for (const e of f.en) {
-        if (e.hp <= 0) continue;
-        const d = state.dist(f, e);
-        if (d < nearest) {
-          nearest = d;
-          target = e;
-        }
-        e.flash -= dt;
-        if (e.freeze > f.time && e.kind !== 3) continue;
-        const lure = f.decoy && state.dist(e, f.decoy) < 270 ? f.decoy : f;
-        const a2 = Math.atan2(lure.y - e.y, lure.x - e.x), k = e.kind;
-        let speed2 = ([62, 78, 44, 63, 103, 88, 71][k] + Math.min(98, e.wave * 1.4)) * (f.slow > f.time ? 0.46 : 1);
-        if (k === 6) speed2 *= e.cd < -4 ? 0.75 : -0.68;
-        e.cd -= dt;
-        if (e.warn) {
-          speed2 = 0;
-          if (f.time >= e.warn.end) {
-            const angle = e.warn.angle;
-            e.warn = null;
-            if (k === 4) {
-              e.charge = f.time + 0.39;
-              e.angle = angle;
-              e.cd = 3;
-            }
-            if (k === 5) {
-              if (d < 82) hurt(24, e);
-              if (e.hp <= 0) continue;
-              ring(e, "#ff6d54", 82);
-              e.hp = 0;
-              defeated(f, e);
-              continue;
-            }
-            if (k === 1 || k === 3) {
-              const count = k === 1 ? 1 : 8 + 4 * e.phase;
-              for (let j = 0; j < count; j++) {
-                if (k === 3 && (j === 2 || j === 3 || j === 4)) continue;
-                shot(e, angle + j * state.tau / count, true, k === 1 ? 146 : 135 + e.phase * 14, k === 1 ? 8 : 13, "#ff7252");
-              }
-              e.cd = k === 1 ? 2.7 : 2.35 - e.phase * 0.4;
-            }
-          }
-        } else if (e.charge > f.time) speed2 = 585;
-        else if (k === 1 && d < 270 || k === 3 || k === 4 && d < 285 || k === 5 && d < 68) {
-          if (k === 1 || k === 3 && d < 155) speed2 = 0;
-          if (e.cd <= 0) e.warn = { angle: k === 3 && e.phase === 3 ? f.time * 1.6 : a2, end: f.time + (k === 5 ? 0.9 : k === 1 ? 0.48 : 0.75) };
-        }
-        const direction = e.charge > f.time ? e.angle : a2;
-        e.x += Math.cos(direction) * dt * speed2;
-        e.y += Math.sin(direction) * dt * speed2;
-        contain(e, e.r, true);
-        if (f.walls.length) {
-          for (const o of nearby(f, e)) if (o.hp > 0 && Math.abs(o.x - e.x) < 36 && Math.abs(o.y - e.y) < 36 && state.dist(o, e) < e.r + 14) {
-            o.hp -= dt * (k === 3 ? 110 : 18 + e.wave * 0.65);
-            if (o.i === 23) {
-              e.x -= Math.cos(direction) * dt * speed2;
-              e.y -= Math.sin(direction) * dt * speed2;
-            }
-            break;
-          }
-        }
-        if (k !== 5 && k !== 6 && d < e.r + 13) hurt(k === 3 ? 19 : k === 2 ? 14 : e.charge > f.time ? 17 : 9, e);
-      }
-      if (f.wave >= 7 && f.wave % 5 === 2 && !(f.meteor > f.time)) {
-        f.meteor = f.time + 5;
-        f.zones.push({ x: f.x, y: f.y, end: f.time + 1.65, kind: 7, wave: f.wave });
-      }
-      for (const z of f.zones) if (z.end <= f.time) {
-        if (state.dist(z, f) < 86) hurt(22, z);
-        ring(z, "#ff673c", 86);
-      }
-      f.zones = f.zones.filter((z) => z.end > f.time);
-      f.target = f.auto && !state.aim && nearest < 465 ? target : null;
-      if ((f.fire -= dt) <= 0 && (state.aim || f.target)) {
-        const a2 = state.aim?.angle ?? Math.atan2(target.y - f.y, target.x - f.x), b = f.levels[1], n = b + Number(f.song > f.time && state.rank21(4) === 5);
-        for (let i = 0; i < n; i++) shot(f, a2 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.083, false, 560, 17 + b * 4, "#8cffff");
-        f.fire = Math.max(0.18, 0.405 - b * 0.05) * (f.song > f.time ? 0.52 : 1);
-        state.tone(620, 310, 0.014, 0.09);
-      }
-      for (const q of f.shots) {
-        if (q.ttl <= 0) continue;
-        q.x += q.vx * dt;
-        q.y += q.vy * dt;
-        q.ttl -= dt;
-        if (Math.abs(q.x) > X || Math.abs(q.y) > Y) {
-          q.ttl = 0;
-          continue;
-        }
-        if (q.bad) {
-          if (state.dist(q, f) < 17) {
-            hurt(q.d, q);
-            q.ttl = 0;
-          }
-        } else for (const e of f.en) if (e.hp > 0 && Math.abs(q.x - e.x) < e.r + 5 && state.dist(q, e) < e.r + 5) {
-          hit(e, q.d);
-          q.ttl = 0;
-          break;
-        }
-      }
-      for (const p of f.drops) if (state.dist(f, p) < 47 && (!p.heal || f.hp < f.max)) {
-        if (p.heal) f.hp = Math.min(f.max, f.hp + Math.ceil(f.max * 0.12));
-        else gain(f, 35);
-        state.number20(p.x, p.y, p.heal ? "♥ +12%" : "◆ +35", p.heal ? "#ffa0a5" : "#65ffec");
-        p.until = 0;
-      }
-      f.drops = f.drops.filter((p) => p.until > f.time);
-      f.en = f.en.filter((e) => e.hp > 0);
-      f.shots = f.shots.filter((b) => b.ttl > 0);
-      f.fx = f.fx.filter((a2) => (a2.life -= dt) > 0);
-      while (f.hp > 0 && f.xp >= 5 + f.l * 2) upgrade(f);
-    }
-    function fieldSkills(f, dt, hit, ring, shot) {
-      const t = f.time;
-      const heal = (n) => {
-        f.hp = Math.min(f.max, f.hp + n);
-        state.number20(f.x, f.y - 42, "+" + n, "#74ffca");
-      };
-      const attack = (p, r, d, freeze = 0) => {
-        for (const e of f.en) if (e.hp > 0 && state.dist(p, e) < r) {
-          hit(e, d);
-          if (freeze) e.freeze = t + freeze;
-        }
-      };
-      const ray = (a2, b, col) => f.rays.push({ a: { x: a2.x, y: a2.y }, b: { x: b.x, y: b.y }, col, life: 0.17 });
-      while (state.castQ.length) {
-        const i = state.castQ.shift(), [name, , col] = state.powers[i];
-        const enemies = f.en.filter((e) => e.hp > 0).sort((a2, b) => state.dist(f, a2) - state.dist(f, b)), q = enemies[0];
-        const angle = state.aim?.angle ?? (q ? Math.atan2(q.y - f.y, q.x - f.x) : Math.atan2(state.faceDir[1], state.faceDir[0]));
-        const [x, y] = [Math.cos(angle), Math.sin(angle)];
-        const max = state.rank21(i) === 5;
-        if (deployables[i] || t > (f.lastLabel || 0)) {
-          state.number20(f.x, f.y - 38, name, col);
-          f.lastLabel = t + 1;
-        }
-        const station = (life2, r, mobile = false) => {
-          const hp = i === 26 ? 680 : i === 23 ? 270 : 170;
-          const permanent = [26, 31, 23].includes(i);
-          const obj = { x: f.x, y: f.y, i, col, r, hp, maxHp: hp, max, until: permanent ? Infinity : t + life2, cd: 0, seq: 0, mobile, life: life2 };
-          if (mobile) f.devices = f.devices.filter((v) => v.i !== i);
-          f.devices.push(obj);
-          ring(f, col, r);
-        };
-        if (i < 11) {
-          const centers = i === 5 ? enemies.slice(0, max ? 5 : 3) : i === 8 && q ? [q] : [f];
-          for (const p of centers) f.visuals.push({ i, x: p.x, y: p.y, sx: f.x, sy: f.y, age: 0, radius: [2, 3].includes(i) ? 156 : i === 8 ? 112 : 52 });
-          if (i === 0) {
-            f.slow = t + 4;
-            if (max) for (const e of enemies) e.freeze = t + 1;
-          }
-          if (i === 1) {
-            ring(f, col, 80);
-            f.fire = 0;
-            attack(f, 130, 95);
-            if (max) {
-              heal(30);
-              state.cool = 0;
-            }
-          }
-          if (i === 2 || i === 3) {
-            ring(f, col, 175);
-            for (const e of enemies) if (state.dist(e, f) < 175) {
-              if (i === 2) {
-                let d = state.dist(e, f) || 1;
-                e.x += 72 * (e.x - f.x) / d;
-                e.y += 72 * (e.y - f.y) / d;
-                hit(e, 55);
-              } else e.freeze = t + 3;
-            }
-          }
-          if (max && i === 2) attack(f, 245, 28);
-          if (max && i === 3) attack(f, 175, 60);
-          if (i === 4) f.song = t + 6;
-          if (i === 5) for (const e of enemies.slice(0, max ? 5 : 3)) {
-            ring(e, col, 42);
-            hit(e, 31);
-          }
-          if (i === 6) {
-            f.inv = 3;
-            if (max) {
-              for (const b of f.shots) if (b.bad && state.dist(b, f) < 110) {
-                b.bad = false;
-                b.vx *= -1;
-                b.vy *= -1;
-                b.d = 65;
-              }
-            }
-          }
-          if (i === 7) f.haste = t + 5;
-          if (i === 8) {
-            const p = q || f;
-            ring(p, col, 128);
-            attack(p, 128, 160);
-            if (max) for (const e of enemies.slice(1, 3)) {
-              ring(e, col, 80);
-              attack(e, 80, 75);
-            }
-          }
-          if (i === 9) for (const e of enemies) {
-            if (max) hit(e, 26);
-            e.mark = t + 5;
-          }
-          if (i === 10) {
-            heal(max ? 40 : 25);
-            if (max) {
-              for (const b of f.shots) if (b.bad && state.dist(f, b) < 145) b.ttl = 0;
-            }
-          }
-        }
-        if (i === 11) enemies.slice(0, max ? 4 : 2).forEach((e, j) => {
-          ray(j ? enemies[j - 1] : f, e, col);
-          hit(e, 26);
-        });
-        if (i === 12) {
-          heal(max ? 10 : 5);
-          ring(f, col, max ? 145 : 93);
-          attack(f, max ? 145 : 93, 27);
-        }
-        if (i === 13) for (let offset of max ? [-0.28, 0, 0.28] : [0]) {
-          const x2 = Math.cos(angle + offset), y2 = Math.sin(angle + offset);
-          ray(f, { x: f.x + 410 * x2, y: f.y + 410 * y2 }, col);
-          for (let e of enemies) {
-            let u = e.x - f.x, v = e.y - f.y;
-            if (u * x2 + v * y2 > 0 && state.dist(e, f) < 410 && Math.abs(u * y2 - v * x2) < e.r + 12) {
-              hit(e, 52);
-              e.freeze = t + 0.65;
-            }
-          }
-        }
-        if (i === 14) {
-          f.beat = (f.beat + 1) % (max ? 2 : 4);
-          shot(f, angle, false, 655, f.beat ? 24 : 95, f.beat ? col : "#fff6a9");
-          if (!f.beat) ring(f, col, 66);
-        }
-        if (i === 15) for (const e of enemies.slice(0, 2)) {
-          e.freeze = t + 1.25;
-          ring(e, col, 44);
-          hit(e, 51);
-          if (max) attack(e, 79, 40);
-        }
-        if (i === 16) for (let j = max ? -2 : -1; j <= (max ? 2 : 1); j++) shot(f, angle + 0.21 * j, false, 520, 18, col);
-        if (i === 17) station(1.65, 88, true);
-        if (i === 18) station(4, 126);
-        if (i === 19) station(6, 103);
-        if (i === 20) {
-          f.counter = t + 2;
-          ring(f, col, 72);
-        }
-        if (i === 21) station(5, 142);
-        if (i === 22) {
-          let n = 0;
-          for (let b of f.shots) if (b.bad && b.ttl > 0 && state.dist(f, b) < 208) {
-            b.ttl = 0;
-            n++;
-          }
-          gain(f, n * (max ? 30 : 15));
-          ring(f, col, 208);
-          if (n) state.number20(f.x, f.y - 46, "+" + (max ? 30 : 15) * n, col);
-        }
-        if (i === 23) station(5, 82);
-        if (i === 24) {
-          if (max) {
-            attack(f, 116, 86);
-            ring(f, col, 116);
-          }
-          const a2 = state.aim?.angle ?? Math.atan2(state.faceDir[1], state.faceDir[0]);
-          f.x += Math.cos(a2) * 124;
-          f.y += Math.sin(a2) * 124;
-          contain(f);
-          f.inv = Math.max(f.inv, 0.56);
-          ring(f, col, 116);
-          attack(f, 116, 115);
-        }
-        if (i === 25) station(1.39, 173, true);
-        if (i === 26) station(9, 108);
-        if (i === 27) station(1.44, 95, true);
-        if (i === 28) station(2.66, 54, true);
-        if (i === 29) {
-          station(6, max ? 245 : 205, true);
-          if (max) f.slow = t + 6;
-        }
-        if (i === 30) {
-          if (max) f.song = t + 7;
-          f.hunt = t + 7;
-          f.haste = t + 7;
-          ring(f, col, 94);
-        }
-        if (i === 31) station(9, 260);
-        if (i === 32) {
-          if (max) {
-            attack(f, 385, 70);
-            ring(f, col, 385);
-            for (const b of f.shots) if (b.bad && state.dist(f, b) < 385) b.ttl = 0;
-          }
-          ring(f, col, 290);
-          heal(45);
-          attack(f, 290, 140);
-          for (let e of enemies.slice(0, 10)) ring(e, state.powers[e.kind + 2][2], 55);
-        }
-      }
-      if (f.haste > t && state.rank21(7) === 5 && state.W.kit.includes(7) && t >= f.trail) {
-        attack(f, 82, 30);
-        ring(f, "#ffd58e", 82);
-        f.trail = t + 0.4;
-      }
-      f.protected = false;
-      f.decoy = null;
-      f.walls = [];
-      for (const o of f.devices) {
-        const { i, r, col, max } = o;
-        if (o.hp <= 0) continue;
-        if (!o.mobile) f.walls.push(o);
-        if (o.mobile) {
-          o.x = f.x;
-          o.y = f.y;
-        }
-        if (i === 18) {
-          f.decoy = o;
-          if (o.until <= t) {
-            ring(o, col, r);
-            attack(o, r, 155, max ? 2 : 0);
-            f.decoy = null;
-          }
-        }
-        if (i === 26) {
-          f.protected ||= state.dist(f, o) < r;
-          for (const b of f.shots) if (b.bad && b.ttl > 0 && state.dist(o, b) < r) {
-            b.ttl = 0;
-            o.hp -= b.d;
-            ring(b, col, 19);
-          }
-        }
-        if ((o.cd -= dt) > 0 || o.until <= t) continue;
-        o.cd = 0.5;
-        o.seq++;
-        if (i === 26) {
-          if (max && state.dist(f, o) < r) heal(5);
-          o.cd = 1;
-        }
-        if (i === 17) {
-          if (max) attack(f, 142, 14);
-          attack(f, r, 20);
-          o.cd = 0.32;
-        }
-        if (i === 19) {
-          if (state.dist(f, o) < r) {
-            heal(7);
-            if (max) gain(f, 10);
-          }
-          o.cd = 1;
-        }
-        if (i === 21 || i === 23 || i === 29) {
-          attack(o, r, i === 23 ? max ? 44 : 22 : 33, i === 21 ? 0 : i === 23 ? max ? 0.62 : 0.32 : 0.65);
-          if (i === 21 && max) {
-            for (const e of f.en) if (state.dist(o, e) < r) e.mark = t + 1;
-          }
-          ring(o, col, r);
-        }
-        if (i === 25 && o.seq <= 8) {
-          o.cd = 0.17;
-          attack(o, r, max && o.seq === 8 ? 126 : 42);
-          const a2 = t * 14;
-          ray({ x: o.x + r * Math.cos(a2), y: o.y + r * Math.sin(a2) }, { x: o.x - r * Math.cos(a2), y: o.y - r * Math.sin(a2) }, col);
-        }
-        if (i === 27 && o.seq <= (max ? 4 : 3)) {
-          o.cd = 0.36;
-          const d = o.seq * 91;
-          attack(o, d, 90);
-          ring(o, col, d);
-        }
-        if (i === 28 || i === 31) {
-          let first, second, one = i === 31 ? r : 520, two = one;
-          for (const e of f.en) if (e.hp > 0) {
-            const d = state.dist(o, e);
-            if (d < one) {
-              two = one;
-              second = first;
-              first = e;
-              one = d;
-            } else if (d < two) {
-              two = d;
-              second = e;
-            }
-          }
-          o.cd = i === 31 ? 0.54 : 0.15;
-          if (i === 28 && o.seq > 9) continue;
-          if (first) {
-            o.angles = [];
-            for (const e of max ? [first, second || first] : [first]) {
-              const a2 = Math.atan2(e.y - o.y, e.x - o.x), side = max ? o.angles.length ? 6 : -6 : 0;
-              o.angles.push(a2);
-              ray({ x: o.x - Math.sin(a2) * side, y: o.y + Math.cos(a2) * side - 10 }, e, col);
-              hit(e, i === 31 ? 27 : 57);
-              ring(e, col, 20);
-            }
-          }
-        }
-      }
-      f.devices = f.devices.filter((o) => o.until > t && o.hp > 0);
-      if (state.meta.pet >= 0) {
-        const k = state.meta.pet, evo = state.W.evo[k], p = f.pet;
-        p.x = f.x + Math.cos(t * 2) * 39;
-        p.y = f.y - 30 + Math.sin(t * 4) * 10;
-        if ((p.cd -= dt) <= 0) {
-          const q = f.en.filter((e) => e.hp > 0 && state.dist(p, e) < 280).sort((a2, b) => state.dist(p, a2) - state.dist(p, b))[0];
-          if (q) {
-            p.cd = 1.65 - evo * 0.12;
-            ray(p, q, state.petColors[k]);
-            hit(q, 16 + state.boost[k] + evo * 3);
-            p.ticks++;
-            if (p.ticks % 4 === 0) {
-              if (k === 1 || k === 5) heal(9);
-              else if (k === 2 || k === 6) q.freeze = t + 1.8;
-              else if (k === 3 || k === 4) {
-                gain(f, 55);
-                state.number20(p.x, p.y, "+55", "#78ffdc");
-              } else {
-                attack(q, 78, 38);
-                ring(q, state.petColors[k], 78);
-              }
-            }
-          }
-        }
-      }
     }
     function objects21(f, dt, t) {
       state.c.save();
@@ -3994,7 +4524,7 @@ html,body{overscroll-behavior-y:contain}
           state.box(state.c, x - 7, y - 16, 14, 12, col);
           state.box(state.c, x - 3, y - 20 + Math.sin(t * 0.01) * 4, 6, 12, "#fffadd");
         }
-        if (i === 23) for (let j = -1; j <= 1; j++) {
+        if (i === 33 || i === 23) for (let j = -1; j <= 1; j++) {
           state.box(state.c, x + j * 9 - 4, y - 9, 8, 18, "#1a1834");
           state.box(state.c, x + j * 9 - 2, y - 14, 4, 16, col);
         }
@@ -4023,29 +4553,36 @@ html,body{overscroll-behavior-y:contain}
       for (let j of [-1, 1]) state.box(state.c, x + j * 4 - 1, y - 3, 3, 5, "#181730");
       state.box(state.c, x - 2, y + 3, 4, 2, "#ad5244");
     }
-    return { survival, beginField, pause, finishField, upgrade, field, fieldSkills, objects21, familiar21 };
+    return { survival, beginField, pause, finishField, receive, dispose, field, objects21, familiar21 };
   }
 
   // src/realm.js
   function createRealm(state) {
+    let highlighted, backdrop24, backgroundKey;
     function vector() {
       let x = +state.keys.has("d") - state.keys.has("a"), y = +state.keys.has("s") - state.keys.has("w");
       if (state.joystick) {
         x = state.joystick.dx;
         y = state.joystick.dy;
+        if (Math.hypot(x, y) < 0.13) return [0, 0];
       }
       let m = Math.max(1, Math.hypot(x, y));
       return [x / m, y / m];
     }
     function loop(t) {
       state.frame = requestAnimationFrame(loop);
-      if (t - state.prev < (state.eco && !state.fight && !state.work && !state.playing() && !state.goal && !state.keys.size && !state.joystick && state.dashLeft <= 0 ? 40 : 10)) return;
-      const dt = Math.min(0.1, (t - state.prev) / 1e3);
+      if (t - state.prev < (state.eco && !state.fight && !state.work && !state.playing() && !state.goal && !state.keys.size && !state.joystick && state.dashLeft <= 0 ? 40 : 15.5)) return;
+      const dt = Math.min(0.066, (t - state.prev) / 1e3);
       state.prev = t;
       if (state.sheet.open || document.hidden) return;
       if (state.work) return state.workFrame(t, dt);
       if (!state.fight && !state.playing()) {
         const near = state.nearest20(), v = near ? near.b.textContent : "地圖";
+        if (near !== highlighted) {
+          highlighted?.b.classList.remove("near24");
+          near?.b.classList.add("near24");
+          highlighted = near;
+        }
         if (state.use.textContent !== "E · " + v) state.use.textContent = "E · " + v;
       }
       const tip = t < state.until ? state.notice : state.fight ? "" : state.touch ? "推搖桿移動 · 點角色交談" : "WASD 或點地面移動 · 點角色交談";
@@ -4053,35 +4590,59 @@ html,body{overscroll-behavior-y:contain}
       if (state.party?.mode === "orb") return state.boardFrame();
       if (state.party?.mode === "guard") return state.guardFrame(t, dt);
       if (state.fight) return state.field(dt, state.fight, t);
-      let [vx, vy] = motion(dt), step = dt * 240;
+      let [vx, vy] = motion(dt), step2 = dt * 240;
       if (vx || vy) {
         state.goal = state.act = null;
-        state.player.x += vx * step;
-        state.player.y += vy * step;
+        state.player.x += vx * step2;
+        state.player.y += vy * step2;
+        slide(state, state.player);
       } else if (state.goal) {
         let d = state.dist(state.goal, state.player);
-        if (d <= step + (state.act ? 53 : 0)) {
-          const fn = state.act;
-          state.goal = state.act = null;
-          if (fn) {
-            fn();
-            return;
+        if (!state.goal.next) step2 = Math.min(step2, Math.max(2, d * dt * 16));
+        if (d <= step2) {
+          state.player.x = state.goal.x;
+          state.player.y = state.goal.y;
+          if (state.goal.next) state.goal = state.goal.next;
+          else {
+            const fn = state.act;
+            state.goal = state.act = null;
+            if (fn) {
+              state.tone(520, 760, 0.04, 0.1);
+              fn();
+              return;
+            }
           }
         } else {
           state.isWalking = true;
           state.faceDir = [(state.goal.x - state.player.x) / d, (state.goal.y - state.player.y) / d];
-          state.player.x += (state.goal.x - state.player.x) / d * step;
-          state.player.y += (state.goal.y - state.player.y) / d * step;
+          state.player.x += (state.goal.x - state.player.x) / d * step2;
+          state.player.y += (state.goal.y - state.player.y) / d * step2;
         }
       }
       state.player.x = state.clamp(state.player.x, 48, 1152);
       state.player.y = state.clamp(state.player.y, 80, 734);
       const pan = (size, map, p) => size > map * state.z ? (size - map * state.z) / 2 : state.clamp(size / 2 - p * state.z, size - map * state.z, 0);
-      state.ox = Math.round(pan(state.w, 1200, state.player.x));
-      state.oy = Math.round(pan(state.h, 810, state.player.y));
-      state.c.fillStyle = "#102f38";
-      state.c.fillRect(0, 0, state.w, state.h);
-      state.c.drawImage(state.ready20(state.art20.haven) ? state.art20.haven : state.base, state.ox, state.oy, 1200 * state.z, 810 * state.z);
+      const tx = pan(state.w, 1200, state.player.x), ty = pan(state.h, 810, state.player.y);
+      const move = (a2, b) => !Number.isFinite(a2) || Math.abs(b - a2) > 150 || Math.abs(b - a2) < 3 ? Math.round(b) : Math.round(a2 + (b - a2) * (1 - Math.exp(-21 * dt)));
+      state.ox = move(state.ox, tx);
+      state.oy = move(state.oy, ty);
+      const img = state.ready20(state.art20.haven) ? state.art20.haven : state.base;
+      if (!backdrop24 || img !== backgroundKey) {
+        backdrop24 = document.createElement("canvas");
+        backdrop24.width = 1200;
+        backdrop24.height = 810;
+        const layer = backdrop24.getContext("2d");
+        layer.imageSmoothingEnabled = false;
+        layer.drawImage(img, 0, 0, 1200, 810);
+        backgroundKey = img;
+      }
+      const sx = Math.max(0, -state.ox), sy = Math.max(0, -state.oy), dx = Math.max(0, state.ox), dy = Math.max(0, state.oy);
+      const width = Math.min(state.w - dx, 1200 * state.z - sx), height = Math.min(state.h - dy, 810 * state.z - sy);
+      if (width < state.w || height < state.h) {
+        state.c.fillStyle = "#102f38";
+        state.c.fillRect(0, 0, state.w, state.h);
+      }
+      if (width > 0 && height > 0) state.c.drawImage(backdrop24, sx / state.z, sy / state.z, width / state.z, height / state.z, dx, dy, width, height);
       state.c.fillStyle = ["#fff2aa0d", "#fff3cc08", "#a4373040", "#08143991"][state.W.part];
       state.c.fillRect(0, 0, state.w, state.h);
       if (state.W.part > 1) for (const [, x, y] of state.nodes) state.glow(state.c, x * state.z + state.ox, y * state.z + state.oy, 85 * state.z, "#fdd16566");
@@ -4093,7 +4654,14 @@ html,body{overscroll-behavior-y:contain}
         else state.dot(state.c, x, y, 1.6, "#ffffab91");
       }
       if (state.goal) state.dot(state.c, state.goal.x * state.z + state.ox, state.goal.y * state.z + state.oy, 9 + Math.sin(t * 0.01) * 3, "#fdec8399");
-      for (let i = 0; i < state.people.length; i++) {
+      const px = state.player.x * state.z + state.ox, py = state.player.y * state.z + state.oy;
+      let drawn = false;
+      const order = state.people.map((a2, i) => i).sort((a2, b) => state.people[a2].y - state.people[b].y);
+      for (const i of order) {
+        if (!drawn && state.player.y <= state.people[i].y) {
+          actor(px, py, state.z, t);
+          drawn = true;
+        }
         const a2 = state.people[i], x = Math.round(a2.x * state.z + state.ox), y = Math.round(a2.y * state.z + state.oy);
         if (a2.px !== x) {
           a2.b.style.left = x + "px";
@@ -4105,8 +4673,7 @@ html,body{overscroll-behavior-y:contain}
         }
         if (i >= state.nodes.length) state.sprite(state.c, x, y + Math.round(Math.sin(t * 3e-3 + i)), i - state.nodes.length, Math.max(2, Math.round(state.z * 2.5)), t, false, x > state.w / 2);
       }
-      const px = state.player.x * state.z + state.ox, py = state.player.y * state.z + state.oy;
-      actor(px, py, state.z, t);
+      if (!drawn) actor(px, py, state.z, t);
       if (state.party) state.teamDraw(t, dt);
       for (let j = 0; j < 4; j++) state.box(state.c, px - 7 + j * 2, py - Math.max(39, state.z * 32) + j * 2, 14 - 4 * j, 2, "#ffe279");
       drawStick();
@@ -4282,7 +4849,7 @@ html,body{overscroll-behavior-y:contain}
     function boardFrame() {
       const seconds = Math.max(0, Math.ceil((state.party.until - state.party.now - Date.now() + state.sentAt) / 1e3));
       if (seconds <= 2 && state.co && !state.hold && !state.locked) commitBoard();
-      state.$("teamHp").textContent = "♥ " + state.party.hp + " / " + state.party.max + "　回合 " + state.party.round + "/5 · " + seconds + " 秒";
+      state.$("teamHp").textContent = (state.party.floor ? "第 " + state.party.floor + " 層 · " : "") + "♥ " + state.party.hp + " / " + state.party.max + "　回合 " + (state.party.attempt || state.party.round) + "/5 · " + seconds + " 秒";
       state.$("teamPeers").textContent = state.party.players.map((p) => "P" + p.id + (p.voted ? " ✓ " + p.combo + "C" : " …")).join("　");
       state.$("teamTotal").textContent = state.remain + " 步　" + state.co + " Combo　上輪合擊 " + (state.party.last || 0);
       state.$("teamSend").textContent = state.locked ? "等待隊伍結算" : state.co ? "送出傷害 " + damageOut() : "三顆連線 · 心珠轉傷害";
@@ -4295,7 +4862,7 @@ html,body{overscroll-behavior-y:contain}
   function createNetwork(state) {
     function roster() {
       if (!state.$("roster") || !state.party) return;
-      state.$("roster").innerHTML = state.party.players.map((p, i) => '<div class="pair"><b style="color:' + state.meColors[p.id] + '">' + state.statusName(p) + (p.id === state.party.me ? " · 我" : "") + "</b><span>" + (!i ? "房主" : p.ready ? "✓ 已準備" : "準備中") + "</span></div>").join("");
+      state.$("roster").innerHTML = state.party.players.map((p, i) => '<div class="pair"><b style="color:' + state.meColors[p.id] + '">' + state.statusName(p) + " · " + weapons[p.job || 0].job + (p.id === state.party.me ? " · 我" : "") + "</b><span>" + (!i ? "房主" : p.ready ? "✓ 已準備" : "準備中") + "</span></div>").join("");
       const lock = state.$("partyLock");
       if (lock) lock.textContent = state.party.lock ? "解除鎖定" : "鎖住房間";
       const ready = state.$("partyReady");
@@ -4304,14 +4871,17 @@ html,body{overscroll-behavior-y:contain}
     }
     function roomMenu() {
       if (!state.party) {
-        state.panel("好友連線", '<p>私人小鎮 · 2～4 人合作。只和朋友分享房號。隊友會看到你的像素角色、位置與動作，照片、姓名和存檔不會上傳。</p><input id="inviteCode" placeholder="六位數房號" inputmode="numeric" maxlength="6" autocomplete="off" style="width:100%;font-size:20px;text-align:center;letter-spacing:5px;padding:10px;color:white;background:#102536;border:1px solid #a39369"><p id="partyError"></p>', [["建立私人房", () => connect("create")], ["加入房間", () => connect("join", state.$("inviteCode").value.trim())]]);
+        state.panel("好友連線", '<p>私人小鎮 · 2～4 人合作。只和朋友分享房號。房間同步像素角色、位置、武器、戰鬥配備與活動進度，不傳照片、姓名或完整存檔。</p><input id="inviteCode" placeholder="六位數房號" inputmode="numeric" maxlength="6" autocomplete="off" style="width:100%;font-size:20px;text-align:center;letter-spacing:5px;padding:10px;color:white;background:#102536;border:1px solid #a39369"><p id="partyError"></p>', [["建立私人房", () => connect("create")], ["加入房間", () => connect("join", state.$("inviteCode").value.trim())]]);
         if (/^\d{6}$/.test(state.invited)) state.$("inviteCode").value = state.invited;
         return;
       }
-      if (state.playing()) return state.panel("房號 " + state.party.code, "連線挑戰會持續進行。", [["回到戰鬥", () => state.sheet.close()], ...state.owner() ? [["全隊返回小鎮", () => {
-        queue("stop");
-        state.sheet.close();
-      }]] : [], ["退出房間", () => disconnect()]]);
+      if (state.playing()) {
+        state.clearInput();
+        return state.panel("房號 " + state.party.code, "連線挑戰會持續進行。", [["回到挑戰", () => state.party.mode === "trip" ? trail() : state.sheet.close()], ...state.owner() ? [["全隊返回小鎮", () => {
+          queue("stop");
+          state.sheet.close();
+        }]] : [], ["退出房間", () => disconnect()]]);
+      }
       const options = [["回到小鎮", () => state.sheet.close()], ["複製邀請連結", async () => {
         const url = state.roomLink();
         try {
@@ -4321,16 +4891,17 @@ html,body{overscroll-behavior-y:contain}
           if (state.$("copyMsg")) state.$("copyMsg").innerHTML = '<input readonly style="width:100%;user-select:text" value="' + url + '">';
         }
       }]];
-      if (state.owner()) options.push(["合作守城", () => queue("guard")], ["同步轉珠", () => queue("orb")], ["鎖定", () => queue("lock")]);
+      const modes = [["wild", "無盡生存"], ["tower", "合作爬塔"], ["trip", "小隊遠征"], ["guard", "合作守城"], ["orb", "同步轉珠"], ["fish", "釣魚"], ["mine", "挖礦"], ["plant", "農耕"], ["gather", "採集"]];
+      const host = state.owner();
+      if (host) options.push(["鎖定", () => queue("lock")]);
       else options.push(["準備", () => queue("ready", { ready: !state.self().ready })]);
+      if (host || !state.self().ready) options.push(["生存技能", () => state.kit(0, roomMenu)]);
       options.push(["離開房間", () => disconnect()]);
-      state.panel("好友房　" + state.party.code, '<div id="roster"></div><p id="copyMsg"></p><small>先回小鎮自由走動，點房號再開啟選單。全員準備後由房主選擇合作守城或同步轉珠。單人存檔獨立保留。</small>', options);
-      const bs = state.$("content").querySelectorAll("button");
-      if (state.owner()) {
-        bs[2].dataset.start = "1";
-        bs[3].dataset.start = "1";
-        bs[4].id = "partyLock";
-      } else bs[2].id = "partyReady";
+      state.panel("好友房　" + state.party.code, '<div id="roster"></div><p id="copyMsg"></p><small>隊員選好武器後按準備。由房主選活動，爬塔進度與單人分開。</small>' + select24(state) + (host ? '<div class="choice24 maps">' + modes.map(([id, title]) => '<button data-start="' + id + '">' + title + "</button>").join("") + "</div>" : ""), options);
+      const bs = state.$("content").querySelectorAll(":scope > button");
+      bs[2].id = host ? "partyLock" : "partyReady";
+      bind24(state);
+      for (const b of document.querySelectorAll("[data-start]")) b.onclick = () => queue(b.dataset.start);
       roster();
     }
     function queue(op, data = {}) {
@@ -4338,8 +4909,27 @@ html,body{overscroll-behavior-y:contain}
       state.waitOp = { op, ...data };
       state.reconnect();
     }
+    function trail() {
+      const s = state.party, a2 = s?.task;
+      if (s?.mode !== "trip" || !a2) return;
+      const p = s.players[s.turn], mine = p?.id === s.me;
+      const grid = a2.tiles.map((k, i) => {
+        const near = Math.abs(i % 5 - a2.pos % 5) + Math.abs(Math.floor(i / 5) - Math.floor(a2.pos / 5)) === 1;
+        return '<button data-step="' + i + '" ' + (mine && near ? "" : "disabled") + ">" + (i === a2.pos ? "♦" : ["·", "礦", "晶", "草", "陷", "泉", "", "出口"][k]) + "</button>";
+      }).join("");
+      state.panel("小隊遠征　·　" + a2.steps + " 步", '<b id="trail24">' + (mine ? "輪到你，點相鄰格" : "等候 P" + p.id + " 選路") + '</b><div class="choice24 path">' + grid + "</div><small>走到出口領獎。泉多 2 步，陷阱多耗 1 步。礦 " + a2.ore + " · 晶 " + a2.shard + " · 草 " + a2.leaf + "</small>", [["隊伍選單", roomMenu]], true);
+      for (const b of document.querySelectorAll("[data-step]")) b.onclick = () => queue("walk", { to: +b.dataset.step, seq: a2.seq });
+    }
     function packet(op, extra = {}) {
-      return JSON.stringify({ op, key: state.localKey, skin: Number.isInteger(state.profile.skin) ? state.profile.skin : 11, x: Math.round(state.player.x), y: Math.round(state.player.y), code: state.party?.code, match: state.party?.match, mode: state.party?.mode, ...extra });
+      const f = state.fight, w = state.W, pet = state.meta.pet;
+      let payload = {};
+      if (!state.party || state.party.mode === "town") payload = { job: w.job24, mapId: w.map24, kit: w.kit, ranks: w.kit.map((i) => state.rank21(i)), evo: w.evo[pet], pet, forge: state.meta.up[0] };
+      if (state.work) payload.done = state.work.count;
+      if (f?.online) {
+        if (!f.batch && f.pendingActs.length) f.batch = { act: f.pendingActs.splice(0, 8), seq: ++f.ticket };
+        payload.live = { x: Math.round(f.x + 480), y: Math.round(f.y + 352), auto: f.auto, speed: f.speed, hold: [0, 1, 2].map((i) => state.held21.has(i)), angle: state.aim?.angle, ...f.batch };
+      }
+      return JSON.stringify({ op, key: state.localKey, skin: Number.isInteger(state.profile.skin) ? state.profile.skin : 11, x: Math.round(state.player.x), y: Math.round(state.player.y), code: state.party?.code, match: state.party?.match, mode: state.party?.mode, ...payload, ...extra });
     }
     async function request(data) {
       const res = await fetch(state.portal, { method: "POST", body: data, credentials: "omit", cache: "no-store", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(8e3) });
@@ -4385,6 +4975,8 @@ html,body{overscroll-behavior-y:contain}
     function disconnect(note = "已回到單人小鎮") {
       if (state.party) fetch(state.portal, { method: "POST", body: packet("leave"), keepalive: true, credentials: "omit", referrerPolicy: "no-referrer" }).catch(() => {
       });
+      if (state.fight?.online) state.dispose();
+      state.book20.hidden = true;
       ++state.serial;
       clearTimeout(state.job);
       state.party = null;
@@ -4406,7 +4998,51 @@ html,body{overscroll-behavior-y:contain}
       const changed = was !== next.mode || old?.match !== next.match;
       state.$("rExit").textContent = "選單";
       state.team.textContent = "房 " + next.code + " · " + next.players.length;
-      if (changed) state.remote.clear();
+      if (changed) {
+        state.remote.clear();
+        state.waitOp = null;
+        if (state.fight?.online) state.dispose();
+        state.book20.hidden = true;
+        state.coop.hidden = true;
+        state.work = null;
+        state.clearInput();
+        state.sheet.close();
+        const a2 = next.award, w = state.W;
+        if (old && was !== "town" && a2?.id === old.match && w.lastAward24 !== a2.id) {
+          w.lastAward24 = a2.id;
+          state.meta.gold += a2.gold;
+          w.shard += a2.shards;
+          w.ore += a2.ore;
+          w.leaf += a2.leaf || 0;
+          if (was === "wild") {
+            w.teamWave = Math.max(w.teamWave || 0, a2.wave);
+            w.teamKills = Math.max(w.teamKills || 0, a2.kills);
+          }
+          state.persist();
+          next.note += "　◈ +" + a2.gold + "　碎片 +" + a2.shards + "　礦 +" + a2.ore + (a2.leaf ? "　草 +" + a2.leaf : "");
+        }
+      }
+      if (next.mode === "wild") {
+        if (changed) state.beginField(next.zone);
+        state.receive(next.zone);
+        return;
+      }
+      if (next.mode === "trip") {
+        if (changed) {
+          state.mode20("trip");
+          state.buttons([["遠征地圖", trail], ["隊伍", roomMenu]]);
+        }
+        if (changed || state.$("trail24") && (old.turn !== next.turn || old.task?.seq !== next.task.seq || old.players.length !== next.players.length)) trail();
+        return;
+      }
+      if (next.task) {
+        if (changed) {
+          state.workStart({ plant: 6, fish: 7, mine: 8, gather: 9 }[next.mode], true);
+          state.$("rExit").textContent = "選單";
+        }
+        state.$("arenaBadge").textContent = "共 " + next.task.total + "/" + next.task.need + " · " + next.players.map((p) => "P" + p.id + "×" + p.done).join(" ");
+        return;
+      }
       for (const q of [...next.players, ...next.enemies]) {
         const id = q.kind == null ? "p" + q.id : "e" + q.id;
         if (!state.remote.has(id)) state.remote.set(id, { x: q.x, y: q.y });
@@ -4441,7 +5077,7 @@ html,body{overscroll-behavior-y:contain}
       if (next.mode === "town") {
         if (state.$("roster") && state.sheet.open && old && old.players[0].id !== next.players[0].id) roomMenu();
         else roster();
-        if (old && old.players.length !== next.players.length) state.say(old.players.length < next.players.length ? "隊友加入了！" : "隊友離開了");
+        if (!changed && old && old.players.length !== next.players.length) state.say(old.players.length < next.players.length ? "隊友加入了！" : "隊友離開了");
       }
     }
     async function sync() {
@@ -4466,7 +5102,7 @@ html,body{overscroll-behavior-y:contain}
       } finally {
         if (token === state.serial && state.party) {
           state.inFlight = false;
-          state.job = setTimeout(sync, state.errors ? 1200 : state.waitOp || state.castQ.length ? 10 : document.hidden ? 8500 : state.party.mode === "guard" ? 185 : state.party.mode === "orb" ? 760 : state.party.players.length === 1 ? 2300 : state.isWalking ? 300 : 900);
+          state.job = setTimeout(sync, state.errors ? 1200 : state.waitOp || state.castQ.length ? 10 : document.hidden ? 8500 : state.party.mode === "wild" ? 85 : state.party.mode === "trip" ? 350 : state.party.task ? 460 : state.party.mode === "guard" ? 185 : state.party.mode === "orb" ? 760 : state.party.players.length === 1 ? 2300 : state.isWalking ? 300 : 900);
         }
       }
     }
@@ -4477,7 +5113,7 @@ html,body{overscroll-behavior-y:contain}
       }]));
     }
     function teamHUD() {
-      if (state.party && state.party.mode === "town") state.buttons([["地圖", state.mapMenu], ["背包", state.inventory], ["訊號", emotes], ["隊伍", roomMenu]]);
+      if (state.party && state.party.mode === "town") state.buttons([["地圖", state.mapMenu], ["背包", state.inventory], ["訊號", emotes], ["合作出發", roomMenu]]);
     }
     function teamDraw(t, dt) {
       const guard = state.party.mode === "guard", now = state.party.now + Date.now() - state.sentAt;
@@ -4574,7 +5210,7 @@ html,body{overscroll-behavior-y:contain}
         ["出發", "生存戰 · 遠征 · 好友房", () => tilePanel("選擇旅程", "", [
           ["星墜原野", "無盡波次 · 生存戰", enter(state.survival)],
           ["霧中遺址", "探索與撤離", enter(state.expedition)],
-          ["好友連線", "合作守城 · 同步轉珠", enter(state.roomMenu)],
+          ["好友連線", "合作生存 · 爬塔 · 遠征與採集", enter(state.roomMenu)],
           ["重新攀登", "從第一層出發", state.known("begin")],
           ...[]
         ], hub20)],
@@ -4657,10 +5293,10 @@ html,body{overscroll-behavior-y:contain}
       for (let j = 0; j < 3; j++) {
         const i = (solo ? state.W.kit : state.W.guardKit)[j], [label, icon, col] = state.powers[i], b = state.abilityBtns[j];
         state.remaining[j] = Math.max(0, state.remaining[j] - dt);
-        const need = solo ? state.cost21(i) : 0, poor = solo && !state.dev && f?.energy < need;
+        const need = solo ? state.cost21(i) : 0, poor = solo && (!state.dev || f?.online) && f?.energy < need;
         const cap = solo && deployables[i], count = cap && f ? f.devices.filter((o) => o.i === i).length : 0;
         let v = state.remaining[j] > 0 ? state.remaining[j].toFixed(1) : poor ? "缺能" : count >= cap && cap ? "已滿" : null;
-        const sub = solo ? (cap ? count + "/" + cap + " " : "長按 ") + "◆" + (state.dev ? "∞" : need) : "";
+        const sub = solo ? (cap ? count + "/" + cap + " " : "長按 ") + "◆" + (state.dev && !f?.online ? "∞" : need) : "";
         const key = [v, i, sub, solo && state.rank21(i)].join("/");
         if (b.dataset.cache === key) continue;
         b.dataset.cache = key;
@@ -4676,6 +5312,13 @@ html,body{overscroll-behavior-y:contain}
       if (!state.fight && (!state.self().hp || state.castQ.length > 2)) return;
       const f = state.fight, i = (f ? state.W.kit : state.W.guardKit)[j], a2 = state.powers[i];
       if (state.grade21(i) !== j || !state.known21(i) || !f && i >= 11) return;
+      if (f?.online) {
+        if (f.hp && f.pendingActs.length < 8 && f.energy >= state.cost21(i)) {
+          f.pendingActs.push(j);
+          state.reconnect();
+        }
+        return;
+      }
       if (f) {
         const cost = state.cost21(i);
         if (!state.dev && f.energy < cost) return;
@@ -4764,8 +5407,8 @@ html,body{overscroll-behavior-y:contain}
 
   // src/work.js
   function createWork(state) {
-    function workStart(kind) {
-      if (state.fight || state.playing()) return;
+    function workStart(kind, group = false) {
+      if (state.fight || state.playing() && !group) return;
       state.sheet.close();
       state.clearInput();
       state.goal = state.act = null;
@@ -4889,6 +5532,7 @@ html,body{overscroll-behavior-y:contain}
         state.$("rInfo").append(z);
       }
       if (state.use.textContent !== label) state.use.textContent = label;
+      if (state.party?.task) tip = state.$("arenaBadge").textContent + "　·　" + tip;
       if (state.$("rTip").textContent !== tip) state.$("rTip").textContent = tip;
     }
     function fish20(x, y, size, type, shadow = false) {
@@ -5190,7 +5834,7 @@ html,body{overscroll-behavior-y:contain}
               if (state.W.crop === 4) {
                 state.W.crop = 0;
                 state.W.grain += 3;
-                a2.count = 3;
+                a2.count += 3;
                 state.advance();
               } else if (!state.W.crop) {
                 state.W.crop = 1;
@@ -5215,6 +5859,14 @@ html,body{overscroll-behavior-y:contain}
       state.c.restore();
       if (a2.phase === "done") {
         a2.held = false;
+        if (state.party?.task) {
+          const n = a2.count;
+          workStart(a2.kind, true);
+          state.work.count = n;
+          state.$("rExit").textContent = "選單";
+          state.reconnect();
+          return;
+        }
         workExit();
         if (farm && !a2.count) state.say("生長 " + (state.W.crop - 1) + " / 3");
         return;
@@ -5476,7 +6128,7 @@ html,body{overscroll-behavior-y:contain}
       return hud;
     },
     get impact() {
-      return impact;
+      return impact2;
     },
     get incoming() {
       return incoming;
@@ -5856,7 +6508,7 @@ html,body{overscroll-behavior-y:contain}
   };
   var { scan, scanParty, paint, renderDrag, moveStone, trace, focusOrb, cancelMove, previewMove, releaseMove, resolve } = createBoard(bindings);
   var { spawn, xpUI, hud, strike, totals, showFloor, floorUI, turn, start, weakness, ascend, camp, defense, gauge, stopClock, startClock, tick, selectClock, punish, fork } = createBattle(bindings);
-  var { impact, flecks, drawSparks, rune, pop, dustLights, cast, cinematic } = createEffects(bindings);
+  var { impact: impact2, flecks, drawSparks, rune, pop, dustLights, cast, cinematic } = createEffects(bindings);
   var { unlock, tone, swapTick, chime, music } = createAudio(bindings);
   var { dialogOpen, update, settingsUI, home, play, panel, route, page, finish, avatar, renderHero, customize, keep, wallet, tile, frameArt, dress, theme, skins, ups, petsUI, summon, records, ranking, visits } = createUi(bindings);
   var { check, record, fit, safeTree, normalizeSlot, migrateSave, read, storeLocal, write, save, restore } = createStorage(bindings);
@@ -6477,7 +7129,7 @@ html,body{overscroll-behavior-y:contain}
         return disconnect;
       },
       get dist() {
-        return dist;
+        return dist2;
       },
       get dot() {
         return dot;
@@ -6520,6 +7172,15 @@ html,body{overscroll-behavior-y:contain}
       },
       set faceDir(value) {
         faceDir = value;
+      },
+      get receive() {
+        return receive;
+      },
+      get dispose() {
+        return dispose;
+      },
+      get beginField() {
+        return beginField;
       },
       get field() {
         return field;
@@ -6960,10 +7621,10 @@ html,body{overscroll-behavior-y:contain}
         return temporary;
       },
       get terrain() {
-        return terrain;
+        return terrain2;
       },
       set terrain(value) {
-        terrain = value;
+        terrain2 = value;
       },
       get tile() {
         return tile;
@@ -7059,7 +7720,7 @@ html,body{overscroll-behavior-y:contain}
     const { snapshot, session21, seal21, open21, vault21, remember21, alert21, cloudMenu, transfer21, archive, restoreCopy } = createCloud(bindings2);
     const { resize, buttons, say, drawPins, portrait, persist, advance, go, town, leave, tower, mapMenu, chatWith, sayClose, inventory, journalWorld, guild, evolve, place, cook, expedition, endTrip, nearest20, interact20 } = createTown(bindings2);
     const { dot, line, glow, box, sprite, monster, village } = createPixel(bindings2);
-    const { survival, beginField, pause, finishField, upgrade, field, fieldSkills, objects21, familiar21 } = createSurvival(bindings2);
+    const { survival, beginField, pause, finishField, receive, dispose, field, objects21, familiar21 } = createSurvival(bindings2);
     const { vector, loop, clearInput, motion, rush, drawStick, actor, pointAim } = createRealm(bindings2);
     const { openBoard, orbTurn, paintOrbs, drop, commitBoard, damageOut, boardFrame } = createPartyBoard(bindings2);
     const { roster, roomMenu, queue, packet, request, connect, disconnect, accept, sync, emotes, teamHUD, teamDraw, guardFrame } = createNetwork(bindings2);
@@ -7126,8 +7787,8 @@ html,body{overscroll-behavior-y:contain}
     const screen = root.querySelector("canvas"), c = screen.getContext("2d"), folk = $("folk"), tau = Math.PI * 2;
     const nodes = [["高塔", 600, 157], ["公會", 328, 238], ["咖啡屋", 889, 230], ["鐵匠舖", 164, 424], ["精靈庭院", 1075, 412], ["小屋", 288, 596], ["田地", 600, 702], ["釣魚", 868, 580], ["礦洞", 110, 95], ["採集", 1074, 111], ["生存戰", 100, 718], ["遠征", 1097, 718]];
     const npcNames = [...heroes, "洛伊", "貝妮", "蕾妮"], period = ["晨光", "午後", "黃昏", "深夜"], weather = () => ["晴空", "細雨", "晴空", "流星雨"][(W.day + Math.floor(W.part / 2) + 3) % 4];
-    const player = { x: 600, y: 469 }, keys = /* @__PURE__ */ new Set(), rand2 = Math.random, dist = (a2, b) => Math.hypot(a2.x - b.x, a2.y - b.y), clamp = (x, a2, b) => Math.max(a2, Math.min(b, x));
-    let terrain, w, h, z, ox, oy, goal, act, frame, prev = 0, dragging = false, fight = null, people = [], base, joystick, notice = "", until = 0;
+    const player = { x: 600, y: 469 }, keys = /* @__PURE__ */ new Set(), rand2 = Math.random, dist2 = (a2, b) => Math.hypot(a2.x - b.x, a2.y - b.y), clamp = (x, a2, b) => Math.max(a2, Math.min(b, x));
+    let terrain2, w, h, z, ox, oy, goal, act, frame, prev = 0, dragging = false, fight = null, people = [], base, joystick, notice = "", until = 0;
     const ink = "#252038";
     const hair = ["#e1cb98", "#d2b8f3", "#9c4b3c", "#756789", "#56739d", "#d69460", "#ece5bd", "#65485f", "#e75535", "#eae1f0", "#85bf63", "#577ca5"];
     const coat = ["#648dd5", "#b17abf", "#e1473a", "#894b93", "#5486b2", "#ad5545", "#628dba", "#de9166", "#a63242", "#457690", "#368e68", "#238689"];
@@ -7137,7 +7798,7 @@ html,body{overscroll-behavior-y:contain}
       advance();
       say(period[W.part] + " · " + weather());
     };
-    $("rExit").onclick = () => work ? workExit() : party ? roomMenu() : fight ? pause() : leave();
+    $("rExit").onclick = () => party ? roomMenu() : work ? workExit() : fight ? pause() : leave();
     const lines = [
       ["我姊下一句一定是「只是看一下嘛！」", "摸摸又叼走我的畫筆了……陪我找一下，好嗎？"],
       ["我把湯留在爐上了，別急著出門。", "有時候，願意停下來休息也需要勇氣。"],
@@ -7176,7 +7837,7 @@ html,body{overscroll-behavior-y:contain}
         return;
       }
       if (e.key === "Escape") {
-        if (work) {
+        if (work && !party) {
           workExit();
           return;
         }
@@ -7187,7 +7848,11 @@ html,body{overscroll-behavior-y:contain}
       }
       if (["w", "a", "s", "d"].includes(key(e))) {
         e.preventDefault();
-        keys.add(key(e));
+        if (!e.repeat) {
+          joystick = null;
+          goal = act = null;
+          keys.add(key(e));
+        }
       }
     }, true);
     window.addEventListener("keyup", (e) => keys.delete(key(e)));
@@ -7230,6 +7895,7 @@ html,body{overscroll-behavior-y:contain}
         stickId = e.pointerId;
         dragging = mouse;
         if (!mouse) {
+          keys.clear();
           goal = act = null;
           joystick = { x: e.clientX, y: e.clientY, dx: 0, dy: 0 };
         } else go((e.clientX - ox) / z, (e.clientY - oy) / z, null);
@@ -7260,6 +7926,7 @@ html,body{overscroll-behavior-y:contain}
     pad.onpointerdown = (e) => {
       if (stickId !== null || sheet.open) return;
       stickId = e.pointerId;
+      keys.clear();
       goal = act = null;
       const r = pad.getBoundingClientRect();
       joystick = { x: r.left + r.width / 2, y: r.top + r.height / 2, dx: 0, dy: 0, pad: true };
